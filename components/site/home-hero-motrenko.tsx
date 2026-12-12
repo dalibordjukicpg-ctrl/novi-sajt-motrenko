@@ -449,11 +449,6 @@ export function HomeHeroMotrenko({
             />
           ))}
         </div>
-
-        <div className="absolute bottom-8 right-6 hidden flex-col items-center gap-3 sm:right-14 sm:flex lg:right-24">
-          <span className="text-[9px] uppercase tracking-[0.4em] text-[#ffd4bc] [text-shadow:0_1px_4px_rgba(0,0,0,0.75),0_0_14px_rgba(232,104,42,0.35)]">scroll</span>
-          <div className="h-14 w-px bg-gradient-to-b from-[rgb(232_104_42/0.45)] to-transparent" />
-        </div>
       </div>
     </section>
   );
