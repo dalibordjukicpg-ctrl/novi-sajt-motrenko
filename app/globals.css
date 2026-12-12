@@ -1269,3 +1269,9 @@ main {
     max-height: 680px;
   }
 }
+
+/* Novogodišnja pozadina: bez bijelih preliva na vrhu/dnu sekcija, da se slika vidi čisto. */
+.hrc-holiday .site-section::before,
+.hrc-holiday .site-section::after {
+  display: none;
+}

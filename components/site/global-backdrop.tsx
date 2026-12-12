@@ -37,7 +37,12 @@ const PARTICLE_DOTS = [
   { top: "82%", right: "38%", size: 4,  op: 0.14 },
 ] as const;
 
-export function GlobalBackdrop() {
+type Props = {
+  /** Novogodišnja tema: praznična pozadina (grane, kugle, snijeg, pokloni) umjesto embriona i linija. */
+  holiday?: boolean;
+};
+
+export function GlobalBackdrop({ holiday = false }: Props) {
   const embryoRef = useRef<HTMLDivElement>(null);
   const glowRef   = useRef<HTMLDivElement>(null);
   const waveRef   = useRef<SVGSVGElement>(null);
@@ -114,6 +119,21 @@ export function GlobalBackdrop() {
         }}
       />
 
+      {holiday ? (
+        /* ── Novogodišnja pozadina: grane i kugle uz ivice, snijeg i pokloni dole ── */
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src="/holiday/pozadina-2400.jpg"
+          srcSet="/holiday/pozadina-1280.jpg 1280w, /holiday/pozadina-2400.jpg 2400w"
+          sizes="100vw"
+          alt=""
+          width={2400}
+          height={1350}
+          className="absolute inset-0 h-full w-full object-cover"
+          decoding="async"
+        />
+      ) : (
+      <>
       {/* ── Layer 3: Embrion slika — najsporiji parallax ──────────────────── */}
       {/* Kontrola: opacity ispod (0.44 = zadano) */}
       <div
@@ -228,6 +248,9 @@ export function GlobalBackdrop() {
           }}
         />
       ))}
+
+      </>
+      )}
 
       {/* ── Layer 6: Grain texture overlay ───────────────────────────────── */}
       <div
