@@ -179,7 +179,10 @@ export function HomePageView({
         <link rel="preload" as="video" href={heroVideoAssets.src} fetchPriority="high" />
       ) : null}
       {holiday ? (
-        <link rel="preload" as="image" href="/holiday/hero-beba-kapica.jpg" fetchPriority="high" />
+        <>
+          <link rel="preload" as="image" href="/holiday/hero-beba-telefon.jpg" media="(max-width: 767px)" fetchPriority="high" />
+          <link rel="preload" as="image" href="/holiday/hero-beba-kapica-hd.jpg" media="(min-width: 768px)" fetchPriority="high" />
+        </>
       ) : null}
       <HomeHeroMotrenko
         holiday={holiday}

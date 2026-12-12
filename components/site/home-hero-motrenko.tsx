@@ -278,9 +278,28 @@ export function HomeHeroMotrenko({
               sizes="50vw"
               className="scale-110 object-cover blur-2xl"
             />
-            {/* Odaljena slika bebe: manja od hero-a, ivice se stapaju sa pozadinom */}
+            {/* Telefon: uspravni isječak bebe preko cijelog banera, ispod menija (kapa se ne skriva) */}
             <div
-              className="absolute aspect-[2/1] max-md:right-[-40%] max-md:top-[17%] max-md:h-[66%] md:right-0 md:top-1/2 md:w-[86%] md:-translate-y-1/2 md:portrait:right-[-8%] md:portrait:top-[10%] md:portrait:h-[50%] md:portrait:w-auto md:portrait:translate-y-0"
+              className="absolute inset-x-0 bottom-0 top-[calc(4.25rem+env(safe-area-inset-top,0px))] md:hidden"
+              style={{
+                maskImage: "linear-gradient(to bottom, transparent 0%, #000 7%, #000 100%)",
+                WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, #000 7%, #000 100%)",
+              }}
+            >
+              <div className="absolute inset-0 origin-[60%_40%] animate-holiday-breathe">
+                <Image
+                  src="/holiday/hero-beba-telefon.jpg"
+                  alt=""
+                  fill
+                  priority
+                  sizes="100vw"
+                  className="object-cover object-[55%_top]"
+                />
+              </div>
+            </div>
+            {/* Tablet/desktop: odaljena slika bebe, ivice se stapaju sa pozadinom */}
+            <div
+              className="absolute aspect-[2/1] max-md:hidden md:right-0 md:top-1/2 md:w-[86%] md:-translate-y-1/2 md:portrait:right-[-8%] md:portrait:top-[10%] md:portrait:h-[50%] md:portrait:w-auto md:portrait:translate-y-0"
               style={{
                 maskImage:
                   "linear-gradient(to right, transparent 0%, #000 14%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%)",
@@ -292,11 +311,11 @@ export function HomeHeroMotrenko({
             >
               <div className="absolute inset-0 origin-[66%_50%] animate-holiday-breathe">
                 <Image
-                  src="/holiday/hero-beba-kapica.jpg"
+                  src="/holiday/hero-beba-kapica-hd.jpg"
                   alt=""
                   fill
                   priority
-                  sizes="(min-width: 768px) 86vw, 230vw"
+                  sizes="86vw"
                   className="object-cover"
                 />
               </div>
