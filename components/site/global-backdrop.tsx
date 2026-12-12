@@ -37,7 +37,25 @@ const PARTICLE_DOTS = [
   { top: "82%", right: "38%", size: 4,  op: 0.14 },
 ] as const;
 
-export function GlobalBackdrop() {
+/** Snijeg u pozadini (novogodišnja tema) — mirne bijele tačkice umjesto narandžastih čestica */
+const SNOW_DOTS = [
+  { top: "8%",  left: "12%", size: 6 }, { top: "18%", left: "30%", size: 4 },
+  { top: "12%", left: "52%", size: 5 }, { top: "22%", left: "74%", size: 7 },
+  { top: "6%",  left: "88%", size: 4 }, { top: "34%", left: "6%",  size: 5 },
+  { top: "40%", left: "42%", size: 3 }, { top: "30%", left: "62%", size: 4 },
+  { top: "44%", left: "84%", size: 5 }, { top: "52%", left: "20%", size: 4 },
+  { top: "56%", left: "56%", size: 6 }, { top: "48%", left: "94%", size: 3 },
+] as const;
+
+const MOUNTAIN_PARALLAX = 0.03;
+
+type Props = {
+  /** Novogodišnja tema: planine i snijeg umjesto embriona i linija (odluka na serveru). */
+  holiday?: boolean;
+};
+
+export function GlobalBackdrop({ holiday = false }: Props) {
+  const mountainRef = useRef<HTMLDivElement>(null);
   const embryoRef = useRef<HTMLDivElement>(null);
   const glowRef   = useRef<HTMLDivElement>(null);
   const waveRef   = useRef<SVGSVGElement>(null);
@@ -56,6 +74,10 @@ export function GlobalBackdrop() {
         glowRef.current?.style.setProperty(
           "transform",
           `translateY(${-sy * GLOW_PARALLAX}px)`,
+        );
+        mountainRef.current?.style.setProperty(
+          "transform",
+          `translateY(${-sy * MOUNTAIN_PARALLAX}px)`,
         );
         if (waveRef.current) {
           waveRef.current.style.transform =
@@ -114,6 +136,47 @@ export function GlobalBackdrop() {
         }}
       />
 
+      {holiday ? (
+        <>
+          {/* ── Novogodišnja tema: snježne planine na dnu ekrana ─────────── */}
+          <div
+            ref={mountainRef}
+            className="absolute inset-x-0 will-change-transform"
+            style={{ bottom: "-2%", height: "min(58vh, 34rem)" }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/holiday/planine.svg"
+              alt=""
+              width={1600}
+              height={600}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                objectPosition: "bottom",
+              }}
+              decoding="async"
+            />
+          </div>
+          {SNOW_DOTS.map((dot, i) => (
+            <div
+              key={`sd-${i}`}
+              className="absolute rounded-full"
+              style={{
+                top: dot.top,
+                left: dot.left,
+                width: dot.size,
+                height: dot.size,
+                background: "#ffffff",
+                boxShadow: "0 0 4px rgba(110,135,175,0.45)",
+                opacity: 0.9,
+              }}
+            />
+          ))}
+        </>
+      ) : (
+      <>
       {/* ── Layer 3: Embrion slika — najsporiji parallax ──────────────────── */}
       {/* Kontrola: opacity ispod (0.44 = zadano) */}
       <div
@@ -210,8 +273,11 @@ export function GlobalBackdrop() {
         ))}
       </svg>
 
+      </>
+      )}
+
       {/* ── Layer 5: Particle dots ────────────────────────────────────────── */}
-      {PARTICLE_DOTS.map((dot, i) => (
+      {!holiday && PARTICLE_DOTS.map((dot, i) => (
         <div
           key={`pd-${i}`}
           className="absolute rounded-full"

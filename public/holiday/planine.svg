@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice" fill="none">
+  <defs>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dfe5ee"/>
+      <stop offset="100%" stop-color="#eef1f6"/>
+    </linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c7d1df"/>
+      <stop offset="70%" stop-color="#e3e8f0"/>
+      <stop offset="100%" stop-color="#eef1f6"/>
+    </linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f1f4f8"/>
+    </linearGradient>
+    <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdfaf6" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#fdfaf6" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Daleki venac -->
+  <path d="M0 600 L0 330 L120 268 L210 306 L330 218 L430 290 L520 250 L640 176 L760 268 L860 230 L980 300 L1080 206 L1200 280 L1300 238 L1420 300 L1520 246 L1600 276 L1600 600 Z" fill="url(#far)"/>
+  <g fill="#ffffff" opacity="0.9">
+    <path d="M296 243 L330 218 L372 248 L356 244 L344 256 L330 244 L314 254 Z"/>
+    <path d="M598 206 L640 176 L692 214 L672 208 L656 222 L640 208 L622 220 L610 210 Z"/>
+    <path d="M1040 235 L1080 206 L1130 240 L1112 236 L1096 248 L1080 236 L1062 246 Z"/>
+    <path d="M1490 262 L1520 246 L1556 262 L1540 262 L1526 270 L1510 264 Z"/>
+  </g>
+  <rect width="1600" height="600" fill="url(#haze)"/>
+
+  <!-- Srednji venac -->
+  <path d="M0 600 L0 420 L90 380 L200 328 L300 392 L420 296 L540 380 L620 352 L740 410 L860 316 L980 392 L1100 340 L1220 402 L1340 306 L1460 380 L1600 348 L1600 600 Z" fill="url(#mid)"/>
+  <!-- osvijetljene strane -->
+  <g fill="#ffffff" opacity="0.35">
+    <path d="M200 328 L300 392 L240 420 Z"/>
+    <path d="M420 296 L540 380 L470 420 Z"/>
+    <path d="M860 316 L980 392 L910 430 Z"/>
+    <path d="M1340 306 L1460 380 L1390 424 Z"/>
+  </g>
+  <g fill="#ffffff">
+    <path d="M168 346 L200 328 L240 354 L224 352 L212 364 L200 352 L184 362 Z"/>
+    <path d="M380 322 L420 296 L470 330 L452 326 L436 340 L420 326 L402 338 Z"/>
+    <path d="M822 342 L860 316 L908 348 L890 344 L874 358 L860 344 L842 356 Z"/>
+    <path d="M1302 332 L1340 306 L1390 338 L1372 334 L1356 348 L1340 334 L1322 346 Z"/>
+  </g>
+  <rect y="300" width="1600" height="300" fill="url(#haze)"/>
+
+  <!-- Bliski snježni brežuljci -->
+  <path d="M0 600 L0 498 Q210 448 430 488 T860 480 T1290 468 T1600 486 L1600 600 Z" fill="url(#near)"/>
+  <path d="M0 520 Q260 486 520 512 T1040 506 T1600 500" stroke="#e3e9f1" stroke-width="2"/>
+</svg>
