@@ -703,7 +703,7 @@ export function SiteHeader({ locale, s, nav, logoUrl }: Props) {
     ? "border-0 bg-[#faf8f6] shadow-none"
     : lightHeader
       ? "border-0 bg-site-canvas shadow-[0_12px_32px_-16px_rgb(0_0_0/0.08)]"
-      : "border-0 bg-transparent shadow-none max-md:bg-white/[0.05] max-md:backdrop-blur-md";
+      : "border-0 bg-transparent shadow-none";
 
   const ctaCompact =
     "inline-flex items-center justify-center whitespace-nowrap px-3.5 py-1.5 font-serif text-[11px] font-medium uppercase tracking-[0.12em] md:px-4 md:py-1.5 md:text-[12px] md:tracking-[0.13em]";
