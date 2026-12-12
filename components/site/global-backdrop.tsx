@@ -37,22 +37,7 @@ const PARTICLE_DOTS = [
   { top: "82%", right: "38%", size: 4,  op: 0.14 },
 ] as const;
 
-/** Snijeg u pozadini (novogodišnja tema) — mirne bijele tačkice umjesto narandžastih čestica */
-const SNOW_DOTS = [
-  { top: "8%",  left: "12%", size: 6 }, { top: "18%", left: "30%", size: 4 },
-  { top: "12%", left: "52%", size: 5 }, { top: "22%", left: "74%", size: 7 },
-  { top: "6%",  left: "88%", size: 4 }, { top: "34%", left: "6%",  size: 5 },
-  { top: "40%", left: "42%", size: 3 }, { top: "30%", left: "62%", size: 4 },
-  { top: "44%", left: "84%", size: 5 }, { top: "52%", left: "20%", size: 4 },
-  { top: "56%", left: "56%", size: 6 }, { top: "48%", left: "94%", size: 3 },
-] as const;
-
-type Props = {
-  /** Novogodišnja tema: snijeg umjesto embriona i linija (odluka na serveru). */
-  holiday?: boolean;
-};
-
-export function GlobalBackdrop({ holiday = false }: Props) {
+export function GlobalBackdrop() {
   const embryoRef = useRef<HTMLDivElement>(null);
   const glowRef   = useRef<HTMLDivElement>(null);
   const waveRef   = useRef<SVGSVGElement>(null);
@@ -129,26 +114,6 @@ export function GlobalBackdrop({ holiday = false }: Props) {
         }}
       />
 
-      {holiday ? (
-        <>
-          {SNOW_DOTS.map((dot, i) => (
-            <div
-              key={`sd-${i}`}
-              className="absolute rounded-full"
-              style={{
-                top: dot.top,
-                left: dot.left,
-                width: dot.size,
-                height: dot.size,
-                background: "#ffffff",
-                boxShadow: "0 0 4px rgba(110,135,175,0.45)",
-                opacity: 0.9,
-              }}
-            />
-          ))}
-        </>
-      ) : (
-      <>
       {/* ── Layer 3: Embrion slika — najsporiji parallax ──────────────────── */}
       {/* Kontrola: opacity ispod (0.44 = zadano) */}
       <div
@@ -245,11 +210,8 @@ export function GlobalBackdrop({ holiday = false }: Props) {
         ))}
       </svg>
 
-      </>
-      )}
-
       {/* ── Layer 5: Particle dots ────────────────────────────────────────── */}
-      {!holiday && PARTICLE_DOTS.map((dot, i) => (
+      {PARTICLE_DOTS.map((dot, i) => (
         <div
           key={`pd-${i}`}
           className="absolute rounded-full"

@@ -4,7 +4,6 @@ import { Nunito, Outfit, Playfair_Display } from "next/font/google";
 import { AnalyticsInjector } from "@/components/site/analytics-injector";
 import { GlobalBackdrop } from "@/components/site/global-backdrop";
 import { HolidayTheme } from "@/components/site/holiday-theme";
-import { isHolidayThemeActive } from "@/lib/holiday-theme";
 import { getSiteBranding } from "@/lib/queries/site-globals";
 import { getMetadataBase, getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
@@ -106,7 +105,7 @@ export default async function RootLayout({
     >
       <body className="relative min-h-dvh font-sans font-normal antialiased text-site-ink">
         {/* GlobalBackdrop: fiksirana iza svakog sadržaja na svim stranicama */}
-        <GlobalBackdrop holiday={isHolidayThemeActive()} />
+        <GlobalBackdrop />
         <AnalyticsInjector
           headHtml={branding.analyticsHeadHtml}
           bodyHtml={branding.analyticsBodyHtml}
