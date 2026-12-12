@@ -278,24 +278,16 @@ export function HomeHeroMotrenko({
               sizes="50vw"
               className="scale-110 object-cover blur-2xl"
             />
-            {/* Telefon: blago zatamnjen okvir oko kruga */}
-            <div className="absolute inset-0 bg-black/15 md:hidden" />
-            {/* Telefon: cijeli krug sa bebom, centriran ispod menija; ivice se meko stapaju */}
-            <div
-              className="absolute left-[-33.3%] top-[calc(4.25rem+env(safe-area-inset-top,0px))] aspect-[2/1] w-[148%] md:hidden"
-              style={{
-                maskImage: "radial-gradient(ellipse 42% 50% at 55.5% 50%, #000 74%, transparent 100%)",
-                WebkitMaskImage: "radial-gradient(ellipse 42% 50% at 55.5% 50%, #000 74%, transparent 100%)",
-              }}
-            >
-              <div className="absolute inset-0 origin-[55.5%_50%] animate-holiday-breathe">
+            {/* Telefon: slika preko cijelog banera (od vrha iza menija do dna); krug sa bebom cijeli */}
+            <div className="absolute inset-0 md:hidden">
+              <div className="absolute inset-0 origin-[50%_35%] animate-holiday-breathe">
                 <Image
-                  src="/holiday/hero-beba-kapica-hd.jpg"
+                  src="/holiday/hero-beba-telefon.jpg"
                   alt=""
                   fill
                   priority
-                  sizes="148vw"
-                  className="object-cover"
+                  sizes="100vw"
+                  className="object-cover object-top"
                 />
               </div>
             </div>
