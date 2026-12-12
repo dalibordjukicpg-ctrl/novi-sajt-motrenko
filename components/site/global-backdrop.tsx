@@ -123,8 +123,8 @@ export function GlobalBackdrop({ holiday = false }: Props) {
         /* ── Novogodišnja pozadina: grane i kugle uz ivice, snijeg i pokloni dole ── */
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src="/holiday/pozadina-2400.jpg"
-          srcSet="/holiday/pozadina-1280.jpg 1280w, /holiday/pozadina-2400.jpg 2400w"
+          src="/holiday/pozadina-2400.jpg?v=2"
+          srcSet="/holiday/pozadina-1280.jpg?v=2 1280w, /holiday/pozadina-2400.jpg?v=2 2400w"
           sizes="100vw"
           alt=""
           width={2400}
