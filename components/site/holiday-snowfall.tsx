@@ -2,8 +2,9 @@
 
 /**
  * Pahulje koje padaju preko cijelog sajta (novogodišnja tema).
- * Canvas preko sadržaja, ne hvata klikove, pauzira kad tab nije vidljiv
- * i ne animira se ako korisnik u sistemu traži manje animacija.
+ * Canvas preko sadržaja, ne hvata klikove i pauzira kad tab nije vidljiv.
+ * Ako korisnik u sistemu traži manje animacija (npr. Windows "Animation effects"
+ * isključeno), pahulje i dalje padaju, ali ih je manje i padaju sporije.
  *
  * KONTROLA:
  *  • Broj pahulja  → FLAKES_DESKTOP / FLAKES_MOBILE
@@ -110,7 +111,8 @@ export function HolidaySnowfall() {
       canvas.style.width = `${w}px`;
       canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const target = w < 768 ? FLAKES_MOBILE : FLAKES_DESKTOP;
+      const base = w < 768 ? FLAKES_MOBILE : FLAKES_DESKTOP;
+      const target = reduceMotion ? Math.round(base * 0.5) : base;
       if (flakes.length > target) flakes = flakes.slice(0, target);
       while (flakes.length < target) flakes.push(makeFlake(w, h, true));
     };
@@ -122,7 +124,7 @@ export function HolidaySnowfall() {
 
     const tick = (now: number) => {
       // dt normalizovan na 60 fps, ograničen da pahulje ne "skoče" poslije pauze
-      const dt = Math.min((now - last) / 16.67, 3);
+      const dt = Math.min((now - last) / 16.67, 3) * (reduceMotion ? 0.5 : 1);
       last = now;
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i];
@@ -144,15 +146,11 @@ export function HolidaySnowfall() {
 
     const onVisibility = () => {
       if (document.hidden) cancelAnimationFrame(raf);
-      else if (!reduceMotion) start();
+      else start();
     };
 
     resize();
-    if (reduceMotion) {
-      drawAll(); // mirne pahulje, bez pokreta
-    } else {
-      start();
-    }
+    start();
 
     window.addEventListener("resize", resize);
     document.addEventListener("visibilitychange", onVisibility);

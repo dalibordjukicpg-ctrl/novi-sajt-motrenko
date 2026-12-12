@@ -274,15 +274,36 @@ export function HomeHeroMotrenko({
         />
         {holiday ? (
           <div className="absolute inset-0 z-[1] animate-holiday-fade-in">
-            <div className="absolute inset-0 origin-[68%_50%] motion-safe:animate-holiday-breathe">
-              <Image
-                src="/holiday/hero-beba-kapica.jpg"
-                alt=""
-                fill
-                priority
-                sizes="100vw"
-                className="object-cover max-md:object-[66%_center] md:object-[78%_center]"
-              />
+            {/* Ista slika, zamućena, popunjava prostor oko "odaljene" slike */}
+            <Image
+              src="/holiday/hero-beba-kapica.jpg"
+              alt=""
+              fill
+              sizes="50vw"
+              className="scale-110 object-cover blur-2xl"
+            />
+            {/* Odaljena slika bebe: manja od hero-a, ivice se stapaju sa pozadinom */}
+            <div
+              className="absolute aspect-[2/1] max-md:right-[-42%] max-md:top-[6%] max-md:h-[74%] md:right-0 md:top-1/2 md:w-[86%] md:-translate-y-1/2"
+              style={{
+                maskImage:
+                  "linear-gradient(to right, transparent 0%, #000 14%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%)",
+                maskComposite: "intersect",
+                WebkitMaskImage:
+                  "linear-gradient(to right, transparent 0%, #000 14%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%)",
+                WebkitMaskComposite: "source-in",
+              }}
+            >
+              <div className="absolute inset-0 origin-[66%_50%] animate-holiday-breathe">
+                <Image
+                  src="/holiday/hero-beba-kapica.jpg"
+                  alt=""
+                  fill
+                  priority
+                  sizes="(min-width: 768px) 86vw, 230vw"
+                  className="object-cover"
+                />
+              </div>
             </div>
           </div>
         ) : isYoutube && url ? (
