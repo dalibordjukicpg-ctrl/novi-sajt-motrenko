@@ -16,6 +16,7 @@ import {
   getMaintenancePublicStateForRequest,
   getSiteBranding,
 } from "@/lib/queries/site-globals";
+import { isHolidayThemeActive } from "@/lib/holiday-theme";
 import { isLocale } from "@/lib/i18n";
 import { withCanonical } from "@/lib/page-metadata";
 import { getShareCopy } from "@/lib/social-share-metadata";
@@ -104,7 +105,13 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   return (
     <div className="relative z-[1] flex min-h-dvh flex-col bg-transparent text-site-ink">
-      <SiteHeader locale={raw} s={s} nav={navResolved} logoUrl={logoUrl} />
+      <SiteHeader
+        locale={raw}
+        s={s}
+        nav={navResolved}
+        logoUrl={logoUrl}
+        forceLight={isHolidayThemeActive()}
+      />
       {/* Fiksni header + iOS notch — rezervišemo visinu kao na hero -mt. */}
       <div
         className="h-[calc(4.25rem+env(safe-area-inset-top))] shrink-0 md:h-[calc(4.75rem+env(safe-area-inset-top))]"
