@@ -1,4 +1,5 @@
 import { HomeCtaMotrenko } from "@/components/site/home-cta-motrenko";
+import { HolidayHeroSnow } from "@/components/site/holiday-hero-snow";
 import { HomeHeroMotrenko } from "@/components/site/home-hero-motrenko";
 import { isHolidayThemeActive } from "@/lib/holiday-theme";
 import { HomeNewsMotrenko } from "@/components/site/home-news-motrenko";
@@ -194,6 +195,9 @@ export function HomePageView({
           href: resolvePublicHref(locale, s["hero.cta_secondary_href"]),
         }}
       />
+
+      {/* Novogodišnji snježni nanos preko donje ivice banera */}
+      {holiday ? <HolidayHeroSnow /> : null}
 
       {/* Sekcije — GlobalBackdrop (iz root layout-a) prolazi kroz sve */}
       <HomeStatsMotrenko items={stats} />
