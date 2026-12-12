@@ -180,8 +180,8 @@ export function HomePageView({
       ) : null}
       {holiday ? (
         <>
-          <link rel="preload" as="image" href="/holiday/hero-beba-telefon.jpg" media="(max-width: 767px)" fetchPriority="high" />
-          <link rel="preload" as="image" href="/holiday/hero-beba-kapica-hd.jpg" media="(min-width: 768px)" fetchPriority="high" />
+          <link rel="preload" as="image" href="/holiday/hero-beba-telefon.jpg?v=2" media="(max-width: 767px)" fetchPriority="high" />
+          <link rel="preload" as="image" href="/holiday/hero-beba-kapica-hd.jpg?v=2" media="(min-width: 768px)" fetchPriority="high" />
         </>
       ) : null}
       <HomeHeroMotrenko

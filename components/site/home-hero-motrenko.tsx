@@ -272,7 +272,7 @@ export function HomeHeroMotrenko({
           <div className="absolute inset-0 z-[1]">
             {/* Ista slika, zamućena, popunjava prostor oko "odaljene" slike */}
             <Image
-              src="/holiday/hero-beba-kapica.jpg"
+              src="/holiday/hero-beba-kapica.jpg?v=2"
               alt=""
               fill
               sizes="50vw"
@@ -284,7 +284,7 @@ export function HomeHeroMotrenko({
               className="absolute inset-0 md:hidden"
               style={{
                 background:
-                  "linear-gradient(to right, rgb(196,173,155), rgb(226,195,171), rgb(238,193,150), rgb(251,218,179), rgb(249,218,187), rgb(250,222,193))",
+                  "linear-gradient(to right, rgb(203,181,162), rgb(215,188,167), rgb(225,193,161), rgb(236,201,164), rgb(246,208,165), rgb(247,215,184))",
               }}
             />
             <div
@@ -296,7 +296,7 @@ export function HomeHeroMotrenko({
             >
               <div className="absolute inset-0 origin-[50%_35%] animate-holiday-breathe">
                 <Image
-                  src="/holiday/hero-beba-telefon.jpg"
+                  src="/holiday/hero-beba-telefon.jpg?v=2"
                   alt=""
                   fill
                   priority
@@ -319,7 +319,7 @@ export function HomeHeroMotrenko({
             >
               <div className="absolute inset-0 origin-[66%_50%] animate-holiday-breathe">
                 <Image
-                  src="/holiday/hero-beba-kapica-hd.jpg"
+                  src="/holiday/hero-beba-kapica-hd.jpg?v=2"
                   alt=""
                   fill
                   priority
