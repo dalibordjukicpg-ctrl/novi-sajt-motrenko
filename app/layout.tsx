@@ -3,6 +3,7 @@ import { Nunito, Outfit, Playfair_Display } from "next/font/google";
 
 import { AnalyticsInjector } from "@/components/site/analytics-injector";
 import { GlobalBackdrop } from "@/components/site/global-backdrop";
+import { HolidayTheme } from "@/components/site/holiday-theme";
 import { getSiteBranding } from "@/lib/queries/site-globals";
 import { getMetadataBase, getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
@@ -110,6 +111,7 @@ export default async function RootLayout({
           bodyHtml={branding.analyticsBodyHtml}
         />
         {children}
+        <HolidayTheme />
       </body>
     </html>
   );
