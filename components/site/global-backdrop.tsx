@@ -47,15 +47,12 @@ const SNOW_DOTS = [
   { top: "56%", left: "56%", size: 6 }, { top: "48%", left: "94%", size: 3 },
 ] as const;
 
-const MOUNTAIN_PARALLAX = 0.03;
-
 type Props = {
-  /** Novogodišnja tema: planine i snijeg umjesto embriona i linija (odluka na serveru). */
+  /** Novogodišnja tema: snijeg umjesto embriona i linija (odluka na serveru). */
   holiday?: boolean;
 };
 
 export function GlobalBackdrop({ holiday = false }: Props) {
-  const mountainRef = useRef<HTMLDivElement>(null);
   const embryoRef = useRef<HTMLDivElement>(null);
   const glowRef   = useRef<HTMLDivElement>(null);
   const waveRef   = useRef<SVGSVGElement>(null);
@@ -74,10 +71,6 @@ export function GlobalBackdrop({ holiday = false }: Props) {
         glowRef.current?.style.setProperty(
           "transform",
           `translateY(${-sy * GLOW_PARALLAX}px)`,
-        );
-        mountainRef.current?.style.setProperty(
-          "transform",
-          `translateY(${-sy * MOUNTAIN_PARALLAX}px)`,
         );
         if (waveRef.current) {
           waveRef.current.style.transform =
@@ -138,27 +131,6 @@ export function GlobalBackdrop({ holiday = false }: Props) {
 
       {holiday ? (
         <>
-          {/* ── Novogodišnja tema: snježne planine na dnu ekrana ─────────── */}
-          <div
-            ref={mountainRef}
-            className="absolute inset-x-0 will-change-transform"
-            style={{ bottom: "-2%", height: "min(58vh, 34rem)" }}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/holiday/planine.svg"
-              alt=""
-              width={1600}
-              height={600}
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-                objectPosition: "bottom",
-              }}
-              decoding="async"
-            />
-          </div>
           {SNOW_DOTS.map((dot, i) => (
             <div
               key={`sd-${i}`}
