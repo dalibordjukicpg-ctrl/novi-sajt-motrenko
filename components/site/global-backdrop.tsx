@@ -22,7 +22,6 @@ import { useEffect, useRef } from "react";
 
 const EMBRYO_PARALLAX = 0.09;   // koliko embrion kasni za scrollom (0 = fiksiran, 0.2 = sporiji)
 const WAVE_PARALLAX   = 0.04;   // koliko talasi kasni (manje = sporije = dubina)
-const HOLIDAY_PARALLAX = 0.3;  // novogodišnja slika: brzina u odnosu na skrol (0 = stoji, 1 = ide sa sadržajem)
 const GLOW_PARALLAX   = 0.06;   // srednji sloj (peach glow)
 
 const PARTICLE_DOTS = [
@@ -38,16 +37,10 @@ const PARTICLE_DOTS = [
   { top: "82%", right: "38%", size: 4,  op: 0.14 },
 ] as const;
 
-type Props = {
-  /** Novogodišnja tema: praznična pozadina (grane, kugle, snijeg, pokloni) umjesto embriona i linija. */
-  holiday?: boolean;
-};
-
-export function GlobalBackdrop({ holiday = false }: Props) {
+export function GlobalBackdrop() {
   const embryoRef = useRef<HTMLDivElement>(null);
   const glowRef   = useRef<HTMLDivElement>(null);
   const waveRef   = useRef<SVGSVGElement>(null);
-  const holidayRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     let ticking = false;
@@ -64,12 +57,6 @@ export function GlobalBackdrop({ holiday = false }: Props) {
           "transform",
           `translateY(${-sy * GLOW_PARALLAX}px)`,
         );
-        // Novogodišnja slika: klizi nagore sporije od sadržaja (parallax), pa ne stoji
-        // "zalijepljena"; kad ode gore, ostaje krem osnova.
-        if (holidayRef.current) {
-          const shift = Math.min(sy * HOLIDAY_PARALLAX, window.innerHeight * 1.05);
-          holidayRef.current.style.transform = `translate3d(0, ${-shift}px, 0)`;
-        }
         if (waveRef.current) {
           waveRef.current.style.transform =
             `translateY(${-sy * WAVE_PARALLAX}px)`;
@@ -78,12 +65,7 @@ export function GlobalBackdrop({ holiday = false }: Props) {
       });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    onScroll();
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
@@ -132,27 +114,6 @@ export function GlobalBackdrop({ holiday = false }: Props) {
         }}
       />
 
-      {holiday ? (
-        /* ── Novogodišnja pozadina: grane i kugle uz ivice, snijeg i pokloni dole ── */
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          ref={holidayRef}
-          src="/holiday/pozadina-2400.jpg?v=2"
-          srcSet="/holiday/pozadina-1280.jpg?v=2 1280w, /holiday/pozadina-2400.jpg?v=2 2400w"
-          sizes="100vw"
-          alt=""
-          width={2400}
-          height={1350}
-          className="absolute inset-0 h-full w-full object-cover will-change-transform"
-          style={{
-            // dno (snijeg) se meko pretapa u krem osnovu dok slika klizi nagore
-            maskImage: "linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%)",
-            WebkitMaskImage: "linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%)",
-          }}
-          decoding="async"
-        />
-      ) : (
-      <>
       {/* ── Layer 3: Embrion slika — najsporiji parallax ──────────────────── */}
       {/* Kontrola: opacity ispod (0.44 = zadano) */}
       <div
@@ -267,9 +228,6 @@ export function GlobalBackdrop({ holiday = false }: Props) {
           }}
         />
       ))}
-
-      </>
-      )}
 
       {/* ── Layer 6: Grain texture overlay ───────────────────────────────── */}
       <div
