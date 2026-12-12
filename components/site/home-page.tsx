@@ -240,6 +240,7 @@ export function HomePageView({
         eyebrow={s["home.cta_eyebrow"]}
         headingLine1={s["home.cta_heading_line1"]}
         headingLine2={s["home.cta_heading_line2"]}
+        holiday={holiday}
       />
     </>
   );

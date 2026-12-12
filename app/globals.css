@@ -202,6 +202,8 @@ main {
     right: 0;
     height: 140px;
     z-index: 0;
+    /* Isključeno: bijeli pojasevi su "lomili" pozadinu (embrion) pri skrolovanju. */
+    display: none;
   }
 
   .site-section::before {

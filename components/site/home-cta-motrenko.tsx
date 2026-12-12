@@ -16,6 +16,8 @@ type Props = {
   eyebrow: string;
   headingLine1: string;
   headingLine2: string;
+  /** Novogodišnja tema: grane i ukrasi u pozadini ove sekcije. */
+  holiday?: boolean;
 };
 
 export function HomeCtaMotrenko({
@@ -25,6 +27,7 @@ export function HomeCtaMotrenko({
   eyebrow,
   headingLine1,
   headingLine2,
+  holiday = false,
 }: Props) {
   const href1 = telHrefMontenegro(s["contact.phone1"]);
   const href2 = telHrefMontenegro(s["contact.phone2"]);
@@ -36,6 +39,23 @@ export function HomeCtaMotrenko({
       id="kontakt"
       className="site-section site-section-scrim-md relative z-10 scroll-mt-24 overflow-x-hidden py-section-y"
     >
+      {holiday ? (
+        <img
+          src="/holiday/pozadina-2400.jpg?v=3"
+          srcSet="/holiday/pozadina-1280.jpg?v=3 1280w, /holiday/pozadina-2400.jpg?v=3 2400w"
+          sizes="100vw"
+          alt=""
+          aria-hidden
+          loading="lazy"
+          decoding="async"
+          className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
+          style={{
+            WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%)",
+            maskImage: "linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%)",
+          }}
+        />
+      ) : null}
+
       {/* Peach orb desno — premium glow iza CTA */}
       <div
         className="site-ambient-orb-warm absolute -right-[15%] top-[20%] h-[min(36rem,48vw)] w-[min(36rem,48vw)] opacity-60"
