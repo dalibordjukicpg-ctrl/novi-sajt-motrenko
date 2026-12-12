@@ -50,8 +50,8 @@ export function HomeCtaMotrenko({
           decoding="async"
           className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
           style={{
-            WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%)",
-            maskImage: "linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%)",
+            WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.06) 10%, rgba(0,0,0,0.25) 20%, rgba(0,0,0,0.55) 30%, rgba(0,0,0,0.85) 40%, #000 50%, #000 100%)",
+            maskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.06) 10%, rgba(0,0,0,0.25) 20%, rgba(0,0,0,0.55) 30%, rgba(0,0,0,0.85) 40%, #000 50%, #000 100%)",
           }}
         />
       ) : null}
