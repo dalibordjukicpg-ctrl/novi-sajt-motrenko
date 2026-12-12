@@ -1,5 +1,6 @@
 import { HomeCtaMotrenko } from "@/components/site/home-cta-motrenko";
 import { HomeHeroMotrenko } from "@/components/site/home-hero-motrenko";
+import { isHolidayThemeActive } from "@/lib/holiday-theme";
 import { HomeNewsMotrenko } from "@/components/site/home-news-motrenko";
 import { HomeServicesMotrenko } from "@/components/site/home-services-motrenko";
 import type { HomeStatItem } from "@/components/site/home-stats-motrenko";
@@ -150,8 +151,10 @@ export function HomePageView({
           { title: s["team.hl3.title"], body: s["team.hl3.body"] },
         ];
 
-  const heroMediaUrl = resolveHeroBackgroundUrl(heroBgUrl);
-  const heroVideoAssets = resolveHeroVideoAssets(heroMediaUrl);
+  /** Novogodišnja tema: odlučuje server (stranica je dinamička), da se stara slika ne pojavi na momenat. */
+  const holiday = isHolidayThemeActive();
+  const heroMediaUrl = holiday ? null : resolveHeroBackgroundUrl(heroBgUrl);
+  const heroVideoAssets = holiday ? null : resolveHeroVideoAssets(heroMediaUrl);
 
   return (
     <>
@@ -174,7 +177,11 @@ export function HomePageView({
       ) : heroVideoAssets?.src ? (
         <link rel="preload" as="video" href={heroVideoAssets.src} fetchPriority="high" />
       ) : null}
+      {holiday ? (
+        <link rel="preload" as="image" href="/holiday/hero-beba-kapica.jpg" fetchPriority="high" />
+      ) : null}
       <HomeHeroMotrenko
+        holiday={holiday}
         slides={heroSlides}
         mediaUrl={heroMediaUrl}
         videoAssets={heroVideoAssets}

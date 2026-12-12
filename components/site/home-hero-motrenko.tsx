@@ -15,7 +15,6 @@ import {
   persistHeroVideoProgress,
   setHomeHeroVideoReady,
 } from "@/lib/hero-video-session";
-import { isHolidayThemeActive } from "@/lib/holiday-theme";
 import { TypewriterText } from "@/components/site/typewriter-text";
 
 export type HomeHeroSlide = {
@@ -42,6 +41,8 @@ type Props = {
   portrait?: HomeHeroPortrait | null;
   /** Ispod eyebrow-a, iznad naslova (npr. ime i titula). */
   doctorCredit?: string | null;
+  /** Novogodišnja tema: praznična slika bebe umjesto admin hero medija (odluka na serveru). */
+  holiday?: boolean;
 };
 
 export function HomeHeroMotrenko({
@@ -52,6 +53,7 @@ export function HomeHeroMotrenko({
   secondaryCta,
   portrait,
   doctorCredit,
+  holiday = false,
 }: Props) {
   const safeSlides = useMemo(
     () => (slides.length > 0 ? slides : [{ eyebrow: "", heading: "", sub: "" }]),
@@ -96,12 +98,6 @@ export function HomeHeroMotrenko({
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  /** Novogodišnja tema: umjesto admin hero medija ide praznična slika bebe (provjera u browseru). */
-  const [holiday, setHoliday] = useState(false);
-  useEffect(() => {
-    setHoliday(isHolidayThemeActive());
   }, []);
 
   const slide = safeSlides[isSplit ? 0 : current];
@@ -273,7 +269,7 @@ export function HomeHeroMotrenko({
           aria-hidden
         />
         {holiday ? (
-          <div className="absolute inset-0 z-[1] animate-holiday-fade-in">
+          <div className="absolute inset-0 z-[1]">
             {/* Ista slika, zamućena, popunjava prostor oko "odaljene" slike */}
             <Image
               src="/holiday/hero-beba-kapica.jpg"

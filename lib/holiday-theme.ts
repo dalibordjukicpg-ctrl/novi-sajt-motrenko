@@ -3,7 +3,7 @@
  *
  * Sama se pali i gasi po datumu (bez ručnog gašenja poslije praznika).
  * Ručno uključivanje/isključivanje: env NEXT_PUBLIC_HOLIDAY_THEME=on | off (prepisuje datume; važi od sljedećeg builda).
- * Datum se provjerava u browseru, pa se tema pali/gasi i bez novog deploya.
+ * Tema se pali/gasi po datumu, bez novog deploya.
  */
 
 /** Prvi dan teme: 1. decembar. */
@@ -16,8 +16,14 @@ export function isHolidayThemeActive(now: Date = new Date()): boolean {
   if (override === "on") return true;
   if (override === "off") return false;
 
-  const month = now.getMonth() + 1;
-  const day = now.getDate();
+  // Datum po crnogorskom vremenu, da server (često UTC) i browser daju isti odgovor.
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Podgorica",
+    month: "numeric",
+    day: "numeric",
+  }).formatToParts(now);
+  const month = Number(parts.find((p) => p.type === "month")?.value);
+  const day = Number(parts.find((p) => p.type === "day")?.value);
   if (month === START.month) return day >= START.day;
   if (month === END.month) return day <= END.day;
   return false;
