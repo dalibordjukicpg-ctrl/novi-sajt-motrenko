@@ -15,6 +15,7 @@ import {
   persistHeroVideoProgress,
   setHomeHeroVideoReady,
 } from "@/lib/hero-video-session";
+import { isHolidayThemeActive } from "@/lib/holiday-theme";
 import { TypewriterText } from "@/components/site/typewriter-text";
 
 export type HomeHeroSlide = {
@@ -97,8 +98,14 @@ export function HomeHeroMotrenko({
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  /** Novogodišnja tema: umjesto admin hero medija ide praznična slika bebe (provjera u browseru). */
+  const [holiday, setHoliday] = useState(false);
+  useEffect(() => {
+    setHoliday(isHolidayThemeActive());
+  }, []);
+
   const slide = safeSlides[isSplit ? 0 : current];
-  const url = mediaUrl?.trim() ?? "";
+  const url = holiday ? "" : (mediaUrl?.trim() ?? "");
   const isYoutube = !isSplit && url ? isHeroBackgroundYoutubeUrl(url) : false;
   const isVideo =
     !isSplit && url ? !isYoutube && isHeroBackgroundVideoUrl(url) : false;
@@ -265,7 +272,20 @@ export function HomeHeroMotrenko({
           className="absolute inset-0 z-0 bg-zinc-950"
           aria-hidden
         />
-        {isYoutube && url ? (
+        {holiday ? (
+          <div className="absolute inset-0 z-[1] animate-holiday-fade-in">
+            <div className="absolute inset-0 origin-[68%_50%] motion-safe:animate-holiday-breathe">
+              <Image
+                src="/holiday/hero-beba-kapica.jpg"
+                alt=""
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover max-md:object-[66%_center] md:object-[78%_center]"
+              />
+            </div>
+          </div>
+        ) : isYoutube && url ? (
           <iframe
             title=""
             src={`${url}?autoplay=1&mute=1&controls=0&loop=1&playlist=${url.split("/embed/")[1] ?? ""}&playsinline=1`}

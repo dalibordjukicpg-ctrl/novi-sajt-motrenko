@@ -17,6 +17,14 @@ const config: Config = {
         "site-lift": "var(--shadow-site-lift)",
       },
       keyframes: {
+        "holiday-breathe": {
+          "0%, 100%": { transform: "scale(1)" },
+          "50%": { transform: "scale(1.045)" },
+        },
+        "holiday-fade-in": {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
+        },
         "hero-drift": {
           "0%": { transform: "scale(1.08) translate(0, 0)" },
           "100%": { transform: "scale(1.16) translate(-3%, -2%)" },
@@ -27,6 +35,9 @@ const config: Config = {
         },
       },
       animation: {
+        /* Novogodišnja hero slika: polako "diše" (uvećava se i smanjuje). */
+        "holiday-breathe": "holiday-breathe 6s ease-in-out infinite",
+        "holiday-fade-in": "holiday-fade-in 0.8s ease-out both",
         "hero-drift": "hero-drift 28s ease-in-out infinite alternate",
         "chat-pop": "chat-pop 0.28s ease-out both",
       },

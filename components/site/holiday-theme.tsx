@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Novogodišnja tema: beba sa kapicom u pozadini + pahulje preko sajta.
+ * Novogodišnja tema: pahulje preko sajta (praznična hero slika je u home-hero-motrenko).
  * Datum se provjerava u browseru (stranice su keširane, pa server nije pouzdan),
  * a u admin panelu se tema ne prikazuje.
  */
@@ -9,7 +9,6 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import { HolidayBackdrop } from "@/components/site/holiday-backdrop";
 import { HolidaySnowfall } from "@/components/site/holiday-snowfall";
 import { isHolidayThemeActive } from "@/lib/holiday-theme";
 
@@ -22,10 +21,5 @@ export function HolidayTheme() {
   }, []);
 
   if (!active || pathname?.startsWith("/admin")) return null;
-  return (
-    <>
-      <HolidayBackdrop />
-      <HolidaySnowfall />
-    </>
-  );
+  return <HolidaySnowfall />;
 }
