@@ -22,14 +22,14 @@ function Drift({ id, viewWidth, className }: { id: string; viewWidth: number; cl
     <svg viewBox={`0 0 ${viewWidth} ${H}`} preserveAspectRatio="none" className={className}>
       <defs>
         <linearGradient id={`hhs-back-${id}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0.25" stopColor="#f8fafc" />
-          <stop offset="0.6" stopColor="#eef2f6" stopOpacity="0.85" />
-          <stop offset="1" stopColor="#eef2f6" stopOpacity="0" />
+          <stop offset="0.3" stopColor="#f8fafc" />
+          <stop offset="0.55" stopColor="#f4efe8" stopOpacity="0.6" />
+          <stop offset="0.72" stopColor="#f4efe8" stopOpacity="0" />
         </linearGradient>
         <linearGradient id={`hhs-front-${id}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0.4" stopColor="#ffffff" />
-          <stop offset="0.68" stopColor="#fbfaf8" stopOpacity="0.92" />
-          <stop offset="1" stopColor="#faf7f2" stopOpacity="0" />
+          <stop offset="0.46" stopColor="#ffffff" />
+          <stop offset="0.6" stopColor="#fbf6ef" stopOpacity="0.75" />
+          <stop offset="0.78" stopColor="#f7efe4" stopOpacity="0" />
         </linearGradient>
         <filter id={`hhs-soft-${id}`} x="0" y="-50%" width="100%" height="200%">
           <feGaussianBlur stdDeviation="4" />
