@@ -278,22 +278,24 @@ export function HomeHeroMotrenko({
               sizes="50vw"
               className="scale-110 object-cover blur-2xl"
             />
-            {/* Telefon: uspravni isječak bebe preko cijelog banera, ispod menija (kapa se ne skriva) */}
+            {/* Telefon: blago zatamnjen okvir oko kruga */}
+            <div className="absolute inset-0 bg-black/15 md:hidden" />
+            {/* Telefon: cijeli krug sa bebom, centriran ispod menija; ivice se meko stapaju */}
             <div
-              className="absolute inset-x-0 bottom-0 top-[calc(4.25rem+env(safe-area-inset-top,0px))] md:hidden"
+              className="absolute left-[-33.3%] top-[calc(4.25rem+env(safe-area-inset-top,0px))] aspect-[2/1] w-[148%] md:hidden"
               style={{
-                maskImage: "linear-gradient(to bottom, transparent 0%, #000 7%, #000 100%)",
-                WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, #000 7%, #000 100%)",
+                maskImage: "radial-gradient(ellipse 42% 50% at 55.5% 50%, #000 74%, transparent 100%)",
+                WebkitMaskImage: "radial-gradient(ellipse 42% 50% at 55.5% 50%, #000 74%, transparent 100%)",
               }}
             >
-              <div className="absolute inset-0 origin-[60%_40%] animate-holiday-breathe">
+              <div className="absolute inset-0 origin-[55.5%_50%] animate-holiday-breathe">
                 <Image
-                  src="/holiday/hero-beba-telefon.jpg"
+                  src="/holiday/hero-beba-kapica-hd.jpg"
                   alt=""
                   fill
                   priority
-                  sizes="100vw"
-                  className="object-cover object-[55%_top]"
+                  sizes="148vw"
+                  className="object-cover"
                 />
               </div>
             </div>
@@ -384,7 +386,7 @@ export function HomeHeroMotrenko({
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-t from-black/72 via-black/28 to-transparent md:hidden"
+        className={`pointer-events-none absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-t ${holiday ? "from-black/45 via-black/15" : "from-black/72 via-black/28"} to-transparent md:hidden`}
       />
 
       <div className="relative z-10 flex h-full flex-col px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-[calc(4.25rem+env(safe-area-inset-top))] max-md:justify-end max-md:pb-12 sm:px-8 md:justify-center md:px-24 md:pb-0 md:pt-[calc(4.5rem+env(safe-area-inset-top))]">
