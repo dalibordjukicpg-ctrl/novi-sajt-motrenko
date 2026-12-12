@@ -270,14 +270,13 @@ export function HomeHeroMotrenko({
         />
         {holiday ? (
           <div className="absolute inset-0 z-[1]">
-            {/* Topli preliv u bojama ivica slike popunjava prostor oko "odaljene" slike */}
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  "radial-gradient(ellipse 70% 80% at 66% 50%, #e9a066 0%, #eebf8f 45%, #f1d3b5 70%, #c9ab93 100%), linear-gradient(90deg, #a8907e 0%, transparent 40%)",
-                backgroundBlendMode: "multiply",
-              }}
+            {/* Ista slika, zamućena, popunjava prostor oko "odaljene" slike */}
+            <Image
+              src="/holiday/hero-beba-kapica.jpg"
+              alt=""
+              fill
+              sizes="50vw"
+              className="scale-110 object-cover blur-2xl"
             />
             {/* Odaljena slika bebe: manja od hero-a, ivice se stapaju sa pozadinom */}
             <div

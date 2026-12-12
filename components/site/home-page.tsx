@@ -1,5 +1,4 @@
 import { HomeCtaMotrenko } from "@/components/site/home-cta-motrenko";
-import { HolidayHeroStage } from "@/components/site/holiday-hero-stage";
 import { HomeHeroMotrenko } from "@/components/site/home-hero-motrenko";
 import { isHolidayThemeActive } from "@/lib/holiday-theme";
 import { HomeNewsMotrenko } from "@/components/site/home-news-motrenko";
@@ -181,22 +180,20 @@ export function HomePageView({
       {holiday ? (
         <link rel="preload" as="image" href="/holiday/hero-beba-kapica.jpg" fetchPriority="high" />
       ) : null}
-      <HolidayHeroStage holiday={holiday}>
-        <HomeHeroMotrenko
-          holiday={holiday}
-          slides={heroSlides}
-          mediaUrl={heroMediaUrl}
-          videoAssets={heroVideoAssets}
-          primaryCta={{
-            label: s["hero.cta_primary"],
-            href: resolvePublicHref(locale, s["hero.cta_primary_href"]),
-          }}
-          secondaryCta={{
-            label: s["hero.cta_secondary"],
-            href: resolvePublicHref(locale, s["hero.cta_secondary_href"]),
-          }}
-        />
-      </HolidayHeroStage>
+      <HomeHeroMotrenko
+        holiday={holiday}
+        slides={heroSlides}
+        mediaUrl={heroMediaUrl}
+        videoAssets={heroVideoAssets}
+        primaryCta={{
+          label: s["hero.cta_primary"],
+          href: resolvePublicHref(locale, s["hero.cta_primary_href"]),
+        }}
+        secondaryCta={{
+          label: s["hero.cta_secondary"],
+          href: resolvePublicHref(locale, s["hero.cta_secondary_href"]),
+        }}
+      />
 
       {/* Sekcije — GlobalBackdrop (iz root layout-a) prolazi kroz sve */}
       <HomeStatsMotrenko items={stats} />

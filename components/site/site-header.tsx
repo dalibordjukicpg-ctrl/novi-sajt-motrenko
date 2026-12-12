@@ -33,8 +33,6 @@ type Props = {
   s: Record<SiteStringKey, string>;
   nav: PublicNavItem[];
   logoUrl?: string | null;
-  /** Novogodišnja scena: banner je u okviru na krem pozadini, pa header mora biti svijetao i na vrhu početne. */
-  forceLight?: boolean;
 };
 
 function isExternalHref(href: string): boolean {
@@ -581,7 +579,7 @@ function NavDropdown({
 
 // ─── Main SiteHeader ──────────────────────────────────────────────────────────
 
-export function SiteHeader({ locale, s, nav, logoUrl, forceLight = false }: Props) {
+export function SiteHeader({ locale, s, nav, logoUrl }: Props) {
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -598,7 +596,7 @@ export function SiteHeader({ locale, s, nav, logoUrl, forceLight = false }: Prop
     pathname === `/${locale}/` ||
     pathname?.split("/").filter(Boolean).length === 1;
 
-  const onLight = forceLight || !isHome || scrolled;
+  const onLight = !isHome || scrolled;
 
   useEffect(() => {
     if (!isHome) return;
@@ -743,7 +741,7 @@ export function SiteHeader({ locale, s, nav, logoUrl, forceLight = false }: Prop
             tabIndex={-1}
             className={[
               "pointer-events-none block h-[4.25rem] w-auto max-w-[min(52vw,280px)] select-none object-contain object-left sm:h-[4.5rem] md:h-[4.35rem] md:max-w-[240px] lg:h-[4.6rem] lg:max-w-[280px]",
-              isHome && !scrolled && !mobileNavOpen && !forceLight ? "site-header-logo-on-hero" : "",
+              isHome && !scrolled && !mobileNavOpen ? "site-header-logo-on-hero" : "",
             ].join(" ")}
             sizes="(max-width: 768px) 52vw, 280px"
           />
