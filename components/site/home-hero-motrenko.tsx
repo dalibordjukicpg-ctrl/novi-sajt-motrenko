@@ -279,7 +279,21 @@ export function HomeHeroMotrenko({
               className="scale-110 object-cover blur-2xl"
             />
             {/* Telefon: slika preko cijelog banera (od vrha iza menija do dna); krug sa bebom cijeli */}
-            <div className="absolute inset-0 md:hidden">
+            {/* Telefon: iznad slike ista svijetla boja kao gornja ivica slike (bez sjenke, bez linije) */}
+            <div
+              className="absolute inset-0 md:hidden"
+              style={{
+                background:
+                  "linear-gradient(to right, rgb(196,173,155), rgb(226,195,171), rgb(238,193,150), rgb(251,218,179), rgb(249,218,187), rgb(250,222,193))",
+              }}
+            />
+            <div
+              className="absolute inset-x-0 bottom-0 top-[56px] md:hidden"
+              style={{
+                maskImage: "linear-gradient(to bottom, transparent 0px, #000 70px)",
+                WebkitMaskImage: "linear-gradient(to bottom, transparent 0px, #000 70px)",
+              }}
+            >
               <div className="absolute inset-0 origin-[50%_35%] animate-holiday-breathe">
                 <Image
                   src="/holiday/hero-beba-telefon.jpg"
@@ -374,7 +388,7 @@ export function HomeHeroMotrenko({
       />
       <div
         aria-hidden
-        className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/20 to-transparent md:hidden"
+        className={`absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/20 to-transparent md:hidden ${holiday ? "hidden" : ""}`}
       />
       <div
         aria-hidden
