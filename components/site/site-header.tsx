@@ -468,7 +468,7 @@ function NavDropdown({
       </button>
       <div
         aria-hidden
-        className="pointer-events-auto absolute inset-x-0 top-full z-[205] hidden h-10 md:block"
+        className="pointer-events-auto absolute inset-x-0 top-full z-[205] hidden h-10 lg:block"
       />
       <div
         className={flyoutVisibility}
@@ -751,7 +751,7 @@ export function SiteHeader({ locale, s, nav, logoUrl }: Props) {
         <nav
           ref={navRef}
           aria-label="Glavna navigacija"
-          className="relative z-[30] hidden min-w-0 flex-1 items-center justify-evenly md:flex"
+          className="relative z-[30] hidden min-w-0 flex-1 items-center justify-evenly lg:flex"
         >
           {nav.map((item) => (
             <NavDropdown
@@ -776,13 +776,13 @@ export function SiteHeader({ locale, s, nav, logoUrl }: Props) {
         </nav>
 
         {/* Desne akcije */}
-        <div className="relative z-40 ml-auto flex shrink-0 items-center gap-2 md:ml-0 md:gap-3">
+        <div className="relative z-40 ml-auto flex shrink-0 items-center gap-2 md:gap-3 lg:ml-0">
           <SiteLanguageSwitcher locale={locale} onLight={lightHeader} compact />
           {/* CTA u headeru samo na tablet/desktop — na telefonu je u mobilnom meniju */}
           <HeaderMenuLink
             href={resolvePublicHref(locale, s["header.cta_book_href"] ?? "")}
             onClose={closeAllNav}
-            className={`${ctaPrimary} hidden md:inline-flex`}
+            className={`${ctaPrimary} hidden lg:inline-flex`}
           >
             {s["header.cta_book"]}
           </HeaderMenuLink>
@@ -791,7 +791,7 @@ export function SiteHeader({ locale, s, nav, logoUrl }: Props) {
           <button
             type="button"
             className={[
-              "relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all duration-200 md:hidden",
+              "relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all duration-200 lg:hidden",
               mobileNavOpen
                 ? "bg-site-brand text-white shadow-[0_4px_20px_rgb(232_104_42/0.5)] ring-1 ring-site-brand/40"
                 : lightHeader
@@ -825,13 +825,13 @@ export function SiteHeader({ locale, s, nav, logoUrl }: Props) {
               <button
                 type="button"
                 aria-label="Zatvori navigaciju"
-                className="fixed inset-x-0 bottom-0 z-[500] bg-black/30 md:hidden"
+                className="fixed inset-x-0 bottom-0 z-[500] bg-black/30 lg:hidden"
                 style={{ top: menuTop }}
                 onClick={closeAllNav}
               />
               <div
                 id="site-mobile-nav"
-                className="fixed inset-x-0 bottom-0 z-[501] flex flex-col overflow-hidden bg-[#faf8f6] shadow-[0_32px_80px_-16px_rgba(0,0,0,0.22)] md:hidden"
+                className="fixed inset-x-0 bottom-0 z-[501] flex flex-col overflow-hidden bg-[#faf8f6] shadow-[0_32px_80px_-16px_rgba(0,0,0,0.22)] lg:hidden"
                 style={{ top: menuTop }}
               >
                 <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain">
