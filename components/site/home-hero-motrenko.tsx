@@ -280,7 +280,7 @@ export function HomeHeroMotrenko({
             />
             {/* Odaljena slika bebe: manja od hero-a, ivice se stapaju sa pozadinom */}
             <div
-              className="absolute aspect-[2/1] max-md:right-[-42%] max-md:top-[6%] max-md:h-[74%] md:right-0 md:top-1/2 md:w-[86%] md:-translate-y-1/2"
+              className="absolute aspect-[2/1] max-md:right-[-42%] max-md:top-[6%] max-md:h-[74%] md:right-0 md:top-1/2 md:w-[86%] md:-translate-y-1/2 md:portrait:max-lg:right-[-34%] md:portrait:max-lg:top-[4%] md:portrait:max-lg:h-[60%] md:portrait:max-lg:w-auto md:portrait:max-lg:translate-y-0"
               style={{
                 maskImage:
                   "linear-gradient(to right, transparent 0%, #000 14%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%)",

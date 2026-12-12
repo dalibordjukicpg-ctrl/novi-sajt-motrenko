@@ -21,16 +21,20 @@ export function GlobalBackdrop() {
         background: "#f7efe4",
       }}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/site-pozadina-2400.jpg"
-        srcSet="/site-pozadina-1280.jpg 1280w, /site-pozadina-2400.jpg 2400w"
-        sizes="100vw"
-        alt=""
-        decoding="async"
-        fetchPriority="low"
-        className="absolute inset-0 h-full w-full object-cover"
-      />
+      {/* Telefon / tablet uspravno: uža verzija, talasi ostaju uz ivice ekrana */}
+      <picture>
+        <source media="(orientation: portrait) and (max-width: 1024px)" srcSet="/site-pozadina-uspravno-900.jpg" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/site-pozadina-2400.jpg"
+          srcSet="/site-pozadina-1280.jpg 1280w, /site-pozadina-2400.jpg 2400w"
+          sizes="100vw"
+          alt=""
+          decoding="async"
+          fetchPriority="low"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      </picture>
     </div>
   );
 }

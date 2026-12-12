@@ -40,20 +40,21 @@ export function HomeCtaMotrenko({
       className="site-section site-section-scrim-md relative z-10 scroll-mt-24 overflow-x-hidden py-section-y"
     >
       {holiday ? (
-        <img
-          src="/holiday/pozadina-2400.jpg?v=3"
-          srcSet="/holiday/pozadina-1280.jpg?v=3 1280w, /holiday/pozadina-2400.jpg?v=3 2400w"
-          sizes="100vw"
-          alt=""
-          aria-hidden
-          loading="lazy"
-          decoding="async"
-          className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
-          style={{
-            WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.06) 10%, rgba(0,0,0,0.25) 20%, rgba(0,0,0,0.55) 30%, rgba(0,0,0,0.85) 40%, #000 50%, #000 100%)",
-            maskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.06) 10%, rgba(0,0,0,0.25) 20%, rgba(0,0,0,0.55) 30%, rgba(0,0,0,0.85) 40%, #000 50%, #000 100%)",
-          }}
-        />
+        // Telefon / tablet uspravno: uža slika (grane i kugle uz ivice ekrana), na vrhu sekcije.
+        // Šire: cijela slika preko sekcije. Prelazi su u globals.css (.holiday-cta-bg).
+        <picture>
+          <source media="(orientation: portrait) and (max-width: 1024px)" srcSet="/holiday/pozadina-uspravno-1000.jpg" />
+          <img
+            src="/holiday/pozadina-2400.jpg?v=3"
+            srcSet="/holiday/pozadina-1280.jpg?v=3 1280w, /holiday/pozadina-2400.jpg?v=3 2400w"
+            sizes="100vw"
+            alt=""
+            aria-hidden
+            loading="lazy"
+            decoding="async"
+            className="holiday-cta-bg pointer-events-none absolute select-none"
+          />
+        </picture>
       ) : null}
 
       {/* Peach orb desno — premium glow iza CTA */}
