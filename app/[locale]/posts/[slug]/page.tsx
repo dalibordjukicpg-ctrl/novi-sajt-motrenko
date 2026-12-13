@@ -8,7 +8,16 @@ import { CLINIC_PAGE_HERO_BG } from "@/lib/clinic-assets";
 import { getDbConnectionUserMessage, isDbConnectionError } from "@/lib/db-errors";
 import { isLocale } from "@/lib/i18n";
 import { objectPositionFromFocusY } from "@/lib/image-focus";
-import { getPublishedPostBySlug } from "@/lib/queries/posts";
+import { getPublishedPostBySlug, listPublishedSummaries } from "@/lib/queries/posts";
+import {
+  LatestPostsAside,
+  MorePostsGrid,
+  PageBookingAside,
+  PageCtaBand,
+  type PostTeaser,
+} from "@/components/site/site-page-premium";
+import { getSiteLayoutData, mergeSiteStrings } from "@/lib/queries/site";
+import { SITE_STRING_DEFAULTS, type SiteStringKey } from "@/lib/site-fields";
 import { withCanonical } from "@/lib/page-metadata";
 
 export const dynamic = "force-dynamic";
@@ -69,6 +78,31 @@ export default async function PublicPostPage({ params }: Props) {
   const backHref = isTeam ? `/${raw}/s/tim` : `/${raw}#novosti`;
   const backLabel = isTeam ? "← Nazad na tim" : "← Nazad na novosti";
   const coverObjectPosition = objectPositionFromFocusY(post.coverFocusY);
+
+  let siteStrings: Record<SiteStringKey, string> = mergeSiteStrings(raw, SITE_STRING_DEFAULTS[raw]);
+  let latestPosts: PostTeaser[] = [];
+  let morePosts: PostTeaser[] = [];
+  if (!isTeam) {
+    try {
+      const [layout, summaries] = await Promise.all([
+        getSiteLayoutData(raw),
+        listPublishedSummaries(raw),
+      ]);
+      siteStrings = layout.s;
+      const others: PostTeaser[] = summaries
+        .filter((p) => p.postId !== post.postId)
+        .map((p) => ({
+          href: `/${raw}/posts/${p.slug}`,
+          title: p.title,
+          coverUrl: p.coverUrl,
+          objectPosition: objectPositionFromFocusY(p.coverFocusY),
+        }));
+      latestPosts = others.slice(0, 4);
+      morePosts = others.length > 4 ? others.slice(4, 7) : others.slice(0, 3);
+    } catch (e) {
+      console.error(e);
+    }
+  }
 
   return (
     <main className="min-h-screen w-full min-w-0 overflow-x-hidden bg-transparent">
@@ -138,24 +172,34 @@ export default async function PublicPostPage({ params }: Props) {
           </div>
         ) : (
           <>
-            {post.coverUrl ? (
-              <div className="relative -mt-8 mb-10 aspect-[16/10] w-full max-w-3xl overflow-hidden rounded-2xl border border-zinc-200/80 bg-zinc-100 shadow-lg">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={post.coverUrl}
-                  alt=""
-                  className="absolute inset-0 h-full w-full object-cover"
-                  style={{ objectPosition: coverObjectPosition }}
-                />
+            <div className="lg:grid lg:grid-cols-12 lg:gap-12 xl:gap-16">
+              <div className="min-w-0 lg:col-span-8">
+                {post.coverUrl ? (
+                  <div className="relative -mt-8 mb-10 aspect-[16/10] w-full max-w-3xl overflow-hidden rounded-2xl border border-zinc-200/80 bg-zinc-100 shadow-lg">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={post.coverUrl}
+                      alt=""
+                      className="absolute inset-0 h-full w-full object-cover"
+                      style={{ objectPosition: coverObjectPosition }}
+                    />
+                  </div>
+                ) : null}
+                {post.body ? (
+                  <article
+                    className="wp-content wp-content--article max-w-3xl"
+                    // eslint-disable-next-line react/no-danger
+                    dangerouslySetInnerHTML={{ __html: post.body }}
+                  />
+                ) : null}
               </div>
-            ) : null}
-            {post.body ? (
-              <article
-                className="wp-content wp-content--article max-w-3xl"
-                // eslint-disable-next-line react/no-danger
-                dangerouslySetInnerHTML={{ __html: post.body }}
-              />
-            ) : null}
+              <div className="hidden lg:col-span-4 lg:block">
+                <LatestPostsAside posts={latestPosts} title="Najnovije sa bloga" />
+                <PageBookingAside locale={raw} s={siteStrings} />
+              </div>
+            </div>
+            <PageCtaBand locale={raw} s={siteStrings} />
+            <MorePostsGrid posts={morePosts} title="Pročitajte još" />
           </>
         )}
         <div className="mt-16 pt-8">

@@ -121,6 +121,96 @@ export function PageCtaBand({ locale, s }: { locale: Locale; s: Record<SiteStrin
   );
 }
 
+export type PostTeaser = {
+  href: string;
+  title: string;
+  coverUrl: string | null;
+  objectPosition: string;
+};
+
+/** Desna kolona bloga: najnoviji članci (mala slika + naslov). */
+export function LatestPostsAside({ posts, title }: { posts: PostTeaser[]; title: string }) {
+  if (!posts.length) return null;
+  return (
+    <div className="mb-8 rounded-3xl bg-white/85 p-6 shadow-[0_24px_60px_-34px_rgba(42,33,27,0.35)] ring-1 ring-[#2a211b]/[0.06]">
+      <h2 className="mb-5 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-[#F36B21]">
+        {title}
+        <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-[#F9A45B]/50 to-transparent" />
+      </h2>
+      <ul className="space-y-1">
+        {posts.map((p) => (
+          <li key={p.href}>
+            <Link href={p.href} className="group -mx-2 flex items-center gap-4 rounded-2xl p-2 transition hover:bg-[#F5E7D5]/60">
+              <span className="relative h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-[#F5E7D5] ring-1 ring-[#2a211b]/[0.06]">
+                {p.coverUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={p.coverUrl}
+                    alt=""
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    style={{ objectPosition: p.objectPosition }}
+                  />
+                ) : null}
+              </span>
+              <span className={`line-clamp-3 text-[14px] font-medium leading-snug ${INK} transition-colors group-hover:text-[#F36B21]`}>
+                {p.title}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Ispod članka: kartice sa slikom. */
+export function MorePostsGrid({ posts, title }: { posts: PostTeaser[]; title: string }) {
+  if (!posts.length) return null;
+  return (
+    <div className="mt-16 lg:mt-20">
+      <h2 className="mb-6 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-[#F36B21]">
+        {title}
+        <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-[#F9A45B]/50 to-transparent" />
+      </h2>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {posts.map((p) => (
+          <Link
+            key={p.href}
+            href={p.href}
+            className="group flex flex-col overflow-hidden rounded-2xl bg-white/85 ring-1 ring-[#2a211b]/[0.07] transition duration-200 hover:-translate-y-1 hover:bg-white hover:shadow-[0_20px_44px_-26px_rgba(42,33,27,0.4)] hover:ring-[#F36B21]/30"
+          >
+            <span className="relative aspect-[16/10] w-full overflow-hidden bg-[#F5E7D5]">
+              {p.coverUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={p.coverUrl}
+                  alt=""
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  style={{ objectPosition: p.objectPosition }}
+                />
+              ) : null}
+            </span>
+            <span className="flex flex-1 flex-col justify-between p-5">
+              <span
+                style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+                className={`line-clamp-3 text-[1.12rem] leading-snug ${INK}`}
+              >
+                {p.title}
+              </span>
+              <span className="mt-4 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#F36B21]">
+                Pročitajte
+                <ArrowRight size={14} strokeWidth={2} aria-hidden className="transition-transform group-hover:translate-x-1" />
+              </span>
+            </span>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /** Povezane stranice (kartice) + Prethodna / Sljedeća. */
 export function PageRelatedNav({
   related,
