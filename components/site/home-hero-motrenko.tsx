@@ -256,7 +256,7 @@ export function HomeHeroMotrenko({
   return (
     <section
       ref={containerRef}
-      className="relative isolate -mt-[calc(4.25rem+env(safe-area-inset-top,0px))] overflow-hidden rounded-b-3xl bg-zinc-950 max-md:min-h-[min(78svh,580px)] max-md:h-[min(78svh,580px)] md:-mt-[calc(4.75rem+env(safe-area-inset-top,0px))] md:h-[100svh] md:min-h-[560px] md:rounded-b-[2rem] lg:min-h-[640px] md:portrait:h-[min(100svh,max(560px,105vw))]"
+      className={`relative isolate -mt-[calc(4.25rem+env(safe-area-inset-top,0px))] overflow-hidden rounded-b-3xl ${holiday ? "bg-[#e3c3a6]" : "bg-zinc-950"} max-md:min-h-[min(78svh,580px)] max-md:h-[min(78svh,580px)] md:-mt-[calc(4.75rem+env(safe-area-inset-top,0px))] md:h-[100svh] md:min-h-[560px] md:rounded-b-[2rem] lg:min-h-[640px] md:portrait:h-[min(100svh,max(560px,105vw))]`}
     >
       <div
         ref={bgRef}
@@ -265,7 +265,12 @@ export function HomeHeroMotrenko({
         aria-hidden
       >
         <div
-          className="absolute inset-0 z-0 bg-zinc-950"
+          className="absolute inset-0 z-0"
+          style={{
+            background: holiday
+              ? "linear-gradient(to right, rgb(203,181,162), rgb(215,188,167), rgb(225,193,161), rgb(236,201,164), rgb(246,208,165), rgb(247,215,184))"
+              : "#09090b",
+          }}
           aria-hidden
         />
         {holiday ? (
@@ -276,6 +281,7 @@ export function HomeHeroMotrenko({
               alt=""
               fill
               sizes="50vw"
+              priority
               className="scale-110 object-cover blur-2xl"
             />
             {/* Telefon: slika preko cijelog banera (od vrha iza menija do dna); krug sa bebom cijeli */}
