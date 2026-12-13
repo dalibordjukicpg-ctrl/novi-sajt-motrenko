@@ -1,9 +1,9 @@
-import { readFile } from "fs/promises";
+import { copyFile, mkdir, readFile } from "fs/promises";
 import path from "path";
 
 import { NextResponse } from "next/server";
 
-import { localUploadAbsPathFromStorageKey } from "@/lib/media-storage-path";
+import { findUploadAbsPath } from "@/lib/media-storage-path";
 
 export const dynamic = "force-dynamic";
 
@@ -31,9 +31,17 @@ export async function GET(_req: Request, { params }: Props) {
   }
 
   const storageKey = `uploads/${segments.map((s) => decodeURIComponent(s)).join("/")}`;
-  const abs = localUploadAbsPathFromStorageKey(storageKey);
-  if (!abs) {
+  const found = findUploadAbsPath(storageKey);
+  if (!found) {
     return new NextResponse(null, { status: 404 });
+  }
+  const { abs } = found;
+
+  // Nađen u starom folderu → prekopiraj u trajni, da preživi sljedeći deploy.
+  if (found.fromFallback) {
+    mkdir(path.dirname(found.primaryAbs), { recursive: true })
+      .then(() => copyFile(abs, found.primaryAbs))
+      .catch(() => {});
   }
 
   try {
