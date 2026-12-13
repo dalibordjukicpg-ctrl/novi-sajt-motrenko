@@ -102,3 +102,33 @@ export function getONamaInnerPageContext(
     items,
   };
 }
+
+/**
+ * Povezane stranice iz glavnog menija: braća/sestre trenutne stranice (isti roditelj).
+ * Vraća listu sa trenutnom stranicom (za Prethodna/Sljedeća) ili null.
+ */
+export function getNavSiblingPages(
+  locale: Locale,
+  slug: string,
+  nav: PublicNavItem[],
+): InnerPageSidebarItem[] | null {
+  const walk = (nodes: PublicNavItem[]): PublicNavItem[] | null => {
+    for (const n of nodes) {
+      if (n.children.some((c) => hrefMatchesSiteSlug(locale, c.href, slug))) return n.children;
+      const deeper = walk(n.children);
+      if (deeper) return deeper;
+    }
+    return null;
+  };
+  const group = walk(nav);
+  if (!group) return null;
+  const seen = new Set<string>();
+  const out: InnerPageSidebarItem[] = [];
+  for (const c of group) {
+    const href = resolvePublicHref(locale, c.href);
+    if (seen.has(href)) continue;
+    seen.add(href);
+    out.push({ href, label: c.label, slug: slugFromPublicHref(href) });
+  }
+  return out.length > 1 ? out : null;
+}

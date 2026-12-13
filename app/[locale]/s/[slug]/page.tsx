@@ -5,6 +5,12 @@ import { notFound } from "next/navigation";
 import { ContactForm } from "@/components/forms/contact-form";
 import { ContactPageCtas } from "@/components/site/contact-page-ctas";
 import { PageHero } from "@/components/site/page-hero";
+import {
+  PageBookingAside,
+  PageCtaBand,
+  PageRelatedNav,
+  type RelatedPage,
+} from "@/components/site/site-page-premium";
 import { QuestionnaireEmbed } from "@/components/site/questionnaire-embed";
 import { SiteInnerSidebar } from "@/components/site/site-inner-sidebar";
 import { SiteTeamPageRoster } from "@/components/site/site-team-page-roster";
@@ -13,13 +19,13 @@ import { CLINIC_PAGE_HERO_BG } from "@/lib/clinic-assets";
 import { getDbConnectionUserMessage, isDbConnectionError } from "@/lib/db-errors";
 import { FALLBACK_HEADER_NAV, resolveHeaderNav } from "@/lib/fallback-header-nav";
 import { isLocale } from "@/lib/i18n";
-import { getPublishedSitePage } from "@/lib/queries/site-pages";
+import { getPublishedSitePage, listPublishedSitePageSlugs } from "@/lib/queries/site-pages";
 import { listPublishedTeamSummaries } from "@/lib/queries/posts";
 import { SITE_STRING_DEFAULTS, type SiteStringKey } from "@/lib/site-fields";
 import { getHomeBreadcrumbLabel, getSiteLayoutData, mergeSiteStrings } from "@/lib/queries/site";
 import { resolvePublicHref } from "@/lib/resolve-public-href";
 import { stripTimPregledSection, isMeaningfulPublicHtml } from "@/lib/public-cms-html";
-import { getONamaInnerPageContext } from "@/lib/site-page-inner-layout";
+import { getNavSiblingPages, getONamaInnerPageContext } from "@/lib/site-page-inner-layout";
 import { getServicePageSeo } from "@/lib/service-page-seo";
 import { formatBreadcrumbLabel } from "@/lib/breadcrumb-format";
 import { withCanonical } from "@/lib/page-metadata";
@@ -127,6 +133,54 @@ export default async function SitePage({ params }: Props) {
   const innerNav = page.unlisted
     ? null
     : getONamaInnerPageContext(raw, slug, navResolved);
+  /* Premium izgled: obične tekstualne stranice bez bočnog menija i bez ugrađenih blokova. */
+  const premium =
+    !page.unlisted &&
+    !innerNav &&
+    !!articleHtml &&
+    !showTeamRoster &&
+    !page.questionnaireEmbedUrl &&
+    !page.virtualTourEmbedUrl;
+
+  let related: RelatedPage[] = [];
+  let prevPage: RelatedPage | null = null;
+  let nextPage: RelatedPage | null = null;
+  if (premium) {
+    const siblings = getNavSiblingPages(raw, slug, navResolved);
+    let ordered: RelatedPage[] = [];
+    let selfIdx = -1;
+    if (siblings) {
+      ordered = siblings.map((x) => ({ href: x.href, label: x.label }));
+      selfIdx = siblings.findIndex((x) => x.slug?.toLowerCase() === slug.toLowerCase());
+    } else {
+      // Rezerva: stranice sa istim prefiksom (npr. "tim-…")
+      const prefix = slug.includes("-") ? slug.slice(0, slug.indexOf("-") + 1) : "";
+      if (prefix) {
+        try {
+          const slugs = (await listPublishedSitePageSlugs())
+            .filter((x) => x.startsWith(prefix))
+            .sort();
+          const pages = await Promise.all(
+            slugs.map(async (x) => {
+              const p = x === slug ? page : await getPublishedSitePage(raw, x).catch(() => null);
+              return p ? { href: `/${raw}/s/${x}`, label: p.title, slug: x } : null;
+            }),
+          );
+          const list = pages.filter((x): x is { href: string; label: string; slug: string } => !!x);
+          ordered = list.map(({ href, label }) => ({ href, label }));
+          selfIdx = list.findIndex((x) => x.slug === slug);
+        } catch (e) {
+          console.error("[SitePage related]", e);
+        }
+      }
+    }
+    if (selfIdx >= 0) {
+      prevPage = selfIdx > 0 ? ordered[selfIdx - 1]! : null;
+      nextPage = selfIdx < ordered.length - 1 ? ordered[selfIdx + 1]! : null;
+      related = ordered.filter((_, i) => i !== selfIdx).slice(0, 3);
+    }
+  }
+
   const homeCrumb = await getHomeBreadcrumbLabel(raw);
   const currentCrumb = {
     label: formatBreadcrumbLabel(page.title),
@@ -181,6 +235,38 @@ export default async function SitePage({ params }: Props) {
               ← Početna
             </Link>
           </div>
+        </div>
+      </main>
+    );
+  }
+
+  if (premium && articleHtml) {
+    return (
+      <main className="min-h-screen w-full min-w-0 overflow-x-hidden bg-transparent">
+        <PageHero backgroundImage={CLINIC_PAGE_HERO_BG} breadcrumbs={breadcrumbs} vivid>
+          <h1
+            style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+            className="max-w-[95vw] text-[clamp(1.85rem,6.5vw,3.5rem)] font-light leading-[1.08] tracking-tight text-zinc-900 [text-shadow:0_1px_24px_rgba(255,255,255,0.9),0_0_1px_rgba(255,255,255,0.95)] sm:max-w-none sm:leading-[1.05]"
+          >
+            {page.title}
+          </h1>
+          <div className="mt-5 h-0.5 w-14 bg-site-brand sm:mt-6 sm:w-16" />
+        </PageHero>
+
+        <div className="mx-auto w-full max-w-7xl px-6 py-10 sm:py-14 lg:px-12">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
+            <article
+              className="wp-content wp-content--article wp-content--premium min-w-0 lg:col-span-8"
+              // eslint-disable-next-line react/no-danger
+              dangerouslySetInnerHTML={{ __html: articleHtml }}
+            />
+            <div className="hidden lg:col-span-4 lg:block">
+              <PageBookingAside locale={raw} s={contactStrings} />
+            </div>
+          </div>
+
+          <PageCtaBand locale={raw} s={contactStrings} />
+          <PageRelatedNav related={related} prev={prevPage} next={nextPage} title="Povezane stranice" />
         </div>
       </main>
     );

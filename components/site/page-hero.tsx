@@ -15,6 +15,8 @@ type Props = {
   max?: "7xl" | "5xl" | "4xl";
   /** Npr. Početna → O nama (sitno, narandžasto). */
   breadcrumbs?: PageHeroBreadcrumb[];
+  /** Jasnija fotografija (manje izbjeljivanja) i topli prelaz — premium stranice. */
+  vivid?: boolean;
 };
 
 /**
@@ -25,6 +27,7 @@ export function PageHero({
   backgroundImage = "/page-hero-panorama.png",
   max = "7xl",
   breadcrumbs,
+  vivid = false,
 }: Props) {
   const maxCls =
     max === "5xl" ? "max-w-5xl" : max === "4xl" ? "max-w-4xl" : "max-w-7xl";
@@ -42,12 +45,20 @@ export function PageHero({
       >
         {/* Čitljivost: blijedi sloj lijevo (naslov + uvod), desno ostaje fotografija. */}
         <div
-          className="pointer-events-none absolute inset-0 z-[6] bg-[linear-gradient(90deg,rgba(255,252,248,0.97)_0%,rgba(255,249,245,0.82)_30%,rgba(255,249,245,0.42)_48%,rgba(255,255,255,0)_74%)] max-sm:bg-[linear-gradient(90deg,rgba(255,252,248,0.98)_0%,rgba(255,249,245,0.9)_36%,rgba(255,255,255,0)_88%)]"
+          className={
+            vivid
+              ? "pointer-events-none absolute inset-0 z-[6] bg-[linear-gradient(90deg,rgba(255,250,244,0.94)_0%,rgba(255,247,240,0.7)_26%,rgba(255,247,240,0.15)_46%,rgba(255,255,255,0)_60%)] max-sm:bg-[linear-gradient(90deg,rgba(255,250,244,0.92)_0%,rgba(255,247,240,0.6)_50%,rgba(255,255,255,0.1)_100%)]"
+              : "pointer-events-none absolute inset-0 z-[6] bg-[linear-gradient(90deg,rgba(255,252,248,0.97)_0%,rgba(255,249,245,0.82)_30%,rgba(255,249,245,0.42)_48%,rgba(255,255,255,0)_74%)] max-sm:bg-[linear-gradient(90deg,rgba(255,252,248,0.98)_0%,rgba(255,249,245,0.9)_36%,rgba(255,255,255,0)_88%)]"
+          }
           aria-hidden
         />
         {/* Prelaz u krem pozadinu stranice (iznad bočnog sloja) */}
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-[7] h-[38%] max-h-[220px] bg-gradient-to-b from-transparent to-site-canvas"
+          className={
+            vivid
+              ? "pointer-events-none absolute inset-x-0 bottom-0 z-[7] h-[22%] max-h-[120px] bg-gradient-to-b from-transparent to-[#f7efe4]/90"
+              : "pointer-events-none absolute inset-x-0 bottom-0 z-[7] h-[38%] max-h-[220px] bg-gradient-to-b from-transparent to-site-canvas"
+          }
           aria-hidden
         />
         <div className={`relative z-10 mx-auto w-full ${maxCls} px-4 pb-12 pt-2 sm:px-6 sm:pb-14 lg:px-12`}>

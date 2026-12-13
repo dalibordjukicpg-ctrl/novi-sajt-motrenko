@@ -52,7 +52,7 @@ function ColTitle({ children }: { children: ReactNode }) {
 }
 
 /** Uzastopni dani sa istim vremenom → jedan red (npr. "Ponedjeljak – Petak"). */
-function groupHours(slots: string[], closedLabel: string) {
+export function groupHours(slots: string[], closedLabel: string) {
   const rows: { label: string; time: string; closed: boolean }[] = [];
   let i = 0;
   while (i < FOOTER_DAY_LABELS.length) {
@@ -64,6 +64,22 @@ function groupHours(slots: string[], closedLabel: string) {
     i = j + 1;
   }
   return rows;
+}
+
+/** Redovi radnog vremena (grupisani dani) iz site stringova — dijeli se sa drugim komponentama. */
+export function siteHourRows(s: Record<SiteStringKey, string>) {
+  return groupHours(
+    [
+      s["hours.mon_fri"],
+      s["hours.tuesday"],
+      s["hours.mon_fri"],
+      s["hours.mon_fri"],
+      s["hours.mon_fri"],
+      s["hours.sat"],
+      s["hours.sun"],
+    ],
+    s["footer.closed"],
+  );
 }
 
 export function SiteFooter({ locale, s, footerContactHref, logoUrl }: Props) {
