@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 
 import { DEFAULT_HEADER_LOGO } from "@/lib/clinic-assets";
 import type { Locale } from "@/lib/i18n";
@@ -18,8 +18,11 @@ type Props = {
   logoUrl?: string | null;
 };
 
-const COL_TITLE =
-  "mb-5 min-h-[1.25rem] text-[11px] font-semibold uppercase leading-snug tracking-[0.2em] text-site-brand";
+/* Paleta: #F36B21 narandžasta · #F9A45B topli akcent · #F5E7D5 krem · tamni topli "ink" za kontrast */
+const INK = "text-[#2a211b]";
+const MUTED = "text-[#5d5048]";
+const LABEL = "text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7a6a5e]";
+const COL_TITLE = "mb-6 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-[#F36B21]";
 
 const FOOTER_DAY_LABELS = [
   "Ponedjeljak",
@@ -31,37 +34,39 @@ const FOOTER_DAY_LABELS = [
   "Nedjelja",
 ] as const;
 
-function IconTile({ children }: { children: ReactNode }) {
+function IconBadge({ children }: { children: ReactNode }) {
   return (
-    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-site-border bg-site-card text-site-brand shadow-site-card">
+    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#F5E7D5] to-[#F9A45B]/35 text-[#F36B21] ring-1 ring-[#F9A45B]/40">
       {children}
     </span>
   );
 }
 
-function FooterSection({
-  title,
-  children,
-  className = "",
-}: {
-  title: string;
-  children: ReactNode;
-  className?: string;
-}) {
+function ColTitle({ children }: { children: ReactNode }) {
   return (
-    <section className={className}>
-      <h2 className={COL_TITLE}>{title}</h2>
+    <h2 className={COL_TITLE}>
       {children}
-    </section>
+      <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-[#F9A45B]/50 to-transparent" />
+    </h2>
   );
 }
 
-export function SiteFooter({
-  locale,
-  s,
-  footerContactHref,
-  logoUrl,
-}: Props) {
+/** Uzastopni dani sa istim vremenom → jedan red (npr. "Ponedjeljak – Petak"). */
+function groupHours(slots: string[], closedLabel: string) {
+  const rows: { label: string; time: string; closed: boolean }[] = [];
+  let i = 0;
+  while (i < FOOTER_DAY_LABELS.length) {
+    const time = formatHoursDisplay(slots[i] ?? "") || "—";
+    let j = i;
+    while (j + 1 < FOOTER_DAY_LABELS.length && (formatHoursDisplay(slots[j + 1] ?? "") || "—") === time) j++;
+    const label = j === i ? FOOTER_DAY_LABELS[i] : `${FOOTER_DAY_LABELS[i]} – ${FOOTER_DAY_LABELS[j]}`;
+    rows.push({ label, time, closed: time === closedLabel });
+    i = j + 1;
+  }
+  return rows;
+}
+
+export function SiteFooter({ locale, s, footerContactHref, logoUrl }: Props) {
   const resolvedLogo = logoUrl?.trim() || DEFAULT_HEADER_LOGO;
 
   const hourSlots = [
@@ -77,20 +82,17 @@ export function SiteFooter({
   const socialItems = (
     [
       { label: "Facebook" as const, href: (s["social.facebook"] ?? "").trim() },
-      {
-        label: "Instagram" as const,
-        href: (s["social.instagram"] ?? "").trim(),
-      },
+      { label: "Instagram" as const, href: (s["social.instagram"] ?? "").trim() },
       { label: "YouTube" as const, href: (s["social.youtube"] ?? "").trim() },
       { label: "LinkedIn" as const, href: (s["social.linkedin"] ?? "").trim() },
     ] as const
   ).filter((x) => x.href.startsWith("http://") || x.href.startsWith("https://"));
 
   const closedLabel = s["footer.closed"];
+  const hourRows = groupHours(hourSlots, closedLabel);
 
   const mapsHref = (s["contact.maps_href"] ?? "").trim();
-  const mapsIsUrl =
-    mapsHref.startsWith("http://") || mapsHref.startsWith("https://");
+  const mapsIsUrl = mapsHref.startsWith("http://") || mapsHref.startsWith("https://");
 
   const primaryPhone = formatPhoneDisplay((s["contact.phone1"] ?? "").trim());
   const secondaryPhone = formatPhoneDisplay((s["contact.phone2"] ?? "").trim());
@@ -99,91 +101,74 @@ export function SiteFooter({
   const email = (s["contact.email"] ?? "").trim();
   const address = (s["contact.address"] ?? "").trim();
   const tagline = (s["footer.tagline"] ?? "").trim();
-  const kontaktHref =
-    footerContactHref ?? resolvePublicHref(locale, "/s/kontakt");
+  const kontaktHref = footerContactHref ?? resolvePublicHref(locale, "/s/kontakt");
   const bookHref = resolvePublicHref(locale, s["header.cta_book_href"] || "#kontakt");
+  const craftedIntro = locale === "me" ? "Digitalno iskustvo:" : s["footer.crafted"];
 
-  const contactRow = (
-    href: string | null,
-    icon: ReactNode,
-    label: string,
-    value: ReactNode,
-    extra?: ReactNode,
-    external?: boolean,
-  ) => {
-    const inner = (
-      <>
-        <IconTile>{icon}</IconTile>
-        <span className="min-w-0">
-          <span className="mb-0.5 block text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">
-            {label}
-          </span>
-          <span className="block font-medium leading-snug text-zinc-900 transition group-hover:text-site-brand">
-            {value}
-          </span>
-          {extra}
+  const contactRow = (href: string, icon: ReactNode, label: string, value: ReactNode) => (
+    <a
+      href={href}
+      className="group -mx-2 flex min-h-[52px] items-center gap-4 rounded-xl px-2 py-1.5 transition-colors hover:bg-white/70"
+    >
+      <IconBadge>{icon}</IconBadge>
+      <span className="min-w-0">
+        <span className={`mb-0.5 block ${LABEL}`}>{label}</span>
+        <span className={`block text-[14px] font-medium ${INK} transition-colors group-hover:text-[#F36B21]`}>
+          {value}
         </span>
-      </>
-    );
-    return href ? (
-      <a
-        href={href}
-        {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-        className="group flex items-start gap-3 text-[13px] transition-colors hover:text-site-brand"
-      >
-        {inner}
-      </a>
-    ) : (
-      <div className="flex items-start gap-3 text-[13px] text-zinc-800">{inner}</div>
-    );
-  };
+      </span>
+    </a>
+  );
 
   return (
     <footer
       id="contact"
-      className="site-footer-motrenko relative z-30 shrink-0 overflow-hidden bg-[rgb(240_234_226/0.92)] text-zinc-800 backdrop-blur-sm selection:bg-site-brand selection:text-white"
+      className="site-footer-motrenko relative z-30 shrink-0 overflow-hidden bg-[#f6efe6] selection:bg-[#F36B21] selection:text-white"
     >
-      <div className="mx-auto max-w-7xl px-6 lg:px-14">
-        {/* ── 1. Brend + akcije ─────────────────────────────────────── */}
-        <div className="flex flex-col items-center gap-8 border-b border-site-line py-12 text-center lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:py-14 lg:text-left">
-          <div className="flex max-w-xl flex-col items-center gap-5 sm:flex-row sm:items-center sm:text-left lg:items-center">
+      {/* Mek prelaz od sekcije iznad + tanka topla linija */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#F9A45B]/55 to-transparent" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#F5E7D5]/80 to-transparent" />
+
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-14">
+        {/* ── 1. Brend + CTA ───────────────────────────────────────── */}
+        <div className="grid grid-cols-1 items-center gap-10 border-b border-[#2a211b]/10 pb-12 pt-16 lg:grid-cols-12 lg:gap-12 lg:pb-14 lg:pt-20">
+          <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:items-center sm:text-left lg:col-span-7">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={resolvedLogo}
               alt={s["org.brand"]}
-              className="h-[4.5rem] w-auto max-w-[220px] shrink-0 object-contain drop-shadow-[0_1px_10px_rgba(0,0,0,0.06)]"
+              className="h-[4.75rem] w-auto max-w-[220px] shrink-0 object-contain"
             />
-            <div className="sm:border-l sm:border-site-line sm:pl-6">
+            <div className="sm:border-l sm:border-[#2a211b]/10 sm:pl-7">
               <p
                 style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
-                className="mb-2 text-[14px] font-semibold uppercase leading-snug tracking-[0.14em] text-site-ink"
+                className={`mb-2.5 text-[15px] font-semibold uppercase tracking-[0.16em] ${INK}`}
               >
                 {s["org.brand"]}
               </p>
-              <p className="text-[13px] leading-[1.7] text-zinc-600">{s["footer.about_body"]}</p>
+              <p className={`max-w-[34rem] text-[14px] leading-[1.75] ${MUTED}`}>{s["footer.about_body"]}</p>
             </div>
           </div>
 
-          <div className="flex w-full flex-col items-center gap-5 sm:w-auto lg:items-end">
-            <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row">
+          <div className="flex flex-col items-center gap-6 lg:col-span-5 lg:items-end">
+            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
               <Link
                 href={bookHref}
-                className="site-btn-primary inline-flex h-11 items-center justify-center px-7 text-[10px] tracking-[0.22em]"
+                className="inline-flex h-12 items-center justify-center rounded-lg bg-[#F36B21] px-8 text-[11px] font-semibold uppercase tracking-[0.22em] text-white shadow-[0_10px_24px_-10px_rgba(243,107,33,0.7)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e45e16] hover:shadow-[0_14px_30px_-10px_rgba(243,107,33,0.75)]"
               >
                 {s["header.cta_book"]}
               </Link>
               <Link
                 href={kontaktHref}
-                className="inline-flex h-11 items-center justify-center rounded-md border border-site-border bg-site-card px-7 text-[10px] font-semibold uppercase tracking-[0.22em] text-site-brand shadow-site-card transition hover:border-site-brand/30"
+                className="inline-flex h-12 items-center justify-center rounded-lg border border-[#F36B21]/45 bg-white px-8 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F36B21] transition duration-200 hover:-translate-y-0.5 hover:border-[#F36B21] hover:bg-[#F36B21]/[0.06]"
               >
                 Kontakt forma
               </Link>
             </div>
             {socialItems.length > 0 ? (
-              <div className="flex items-center gap-2.5">
-                <span className="mr-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
-                  {s["footer.social_title"]}
-                </span>
+              <div className="flex items-center gap-3">
+                <span className={LABEL}>{s["footer.social_title"]}</span>
+                <span aria-hidden className="h-px w-6 bg-[#2a211b]/15" />
                 {socialItems.map((item) => (
                   <a
                     key={item.label}
@@ -192,7 +177,7 @@ export function SiteFooter({
                     rel="noreferrer"
                     aria-label={item.label}
                     title={item.label}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-site-border bg-site-card text-site-brand shadow-site-card transition hover:-translate-y-px hover:border-site-brand/40 hover:bg-site-brand hover:text-white"
+                    className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#F36B21] shadow-[0_4px_14px_-6px_rgba(42,33,27,0.25)] ring-1 ring-[#2a211b]/10 transition duration-200 hover:-translate-y-0.5 hover:bg-[#F36B21] hover:text-white hover:ring-[#F36B21]"
                   >
                     <SocialIcon label={item.label} />
                   </a>
@@ -202,99 +187,107 @@ export function SiteFooter({
           </div>
         </div>
 
-        {/* ── 2. Tri jednake kolone ─────────────────────────────────── */}
-        <div className="grid grid-cols-1 gap-10 border-b border-site-line py-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-14 lg:py-14">
-          <FooterSection title={s["footer.col_contact"]} className="min-w-0">
-            <div className="grid gap-4">
-              {tagline ? <p className="text-[13px] leading-relaxed text-zinc-600">{tagline}</p> : null}
+        {/* ── 2. KONTAKT | RADNO VRIJEME | LOKACIJA ─────────────────── */}
+        <div className="grid grid-cols-1 gap-12 border-b border-[#2a211b]/10 py-12 md:grid-cols-12 md:gap-10 lg:gap-14 lg:py-14">
+          <section className="md:col-span-4">
+            <ColTitle>{s["footer.col_contact"]}</ColTitle>
+            {tagline ? <p className={`mb-5 text-[14px] leading-relaxed ${MUTED}`}>{tagline}</p> : null}
+            <div className="grid gap-2">
               {primaryPhone && primaryTel
-                ? contactRow(primaryTel, <Phone size={15} strokeWidth={1.5} aria-hidden />, "Telefon", primaryPhone)
+                ? contactRow(primaryTel, <Phone size={17} strokeWidth={1.75} aria-hidden />, "Telefon", primaryPhone)
                 : null}
               {secondaryPhone && secondaryPhone !== primaryPhone && secondaryTel
-                ? contactRow(secondaryTel, <Phone size={15} strokeWidth={1.5} aria-hidden />, "Mobilni", secondaryPhone)
+                ? contactRow(secondaryTel, <Phone size={17} strokeWidth={1.75} aria-hidden />, "Mobilni", secondaryPhone)
                 : null}
               {email
-                ? contactRow(`mailto:${email}`, <Mail size={15} strokeWidth={1.5} aria-hidden />, "Email", <span className="break-all">{email}</span>)
+                ? contactRow(`mailto:${email}`, <Mail size={17} strokeWidth={1.75} aria-hidden />, "Email", <span className="break-all">{email}</span>)
                 : null}
             </div>
-          </FooterSection>
+          </section>
 
-          <FooterSection title={s["footer.hours_title"]} className="min-w-0">
-            <div className="divide-y divide-site-line/80">
-              {FOOTER_DAY_LABELS.map((day, i) => {
-                const time = formatHoursDisplay(hourSlots[i] ?? "");
-                const closed = time === closedLabel;
-                return (
-                  <div
-                    key={day}
-                    className="flex items-center justify-between gap-3 py-2 text-[13px] first:pt-0 last:pb-0"
+          <section className="md:col-span-4">
+            <ColTitle>{s["footer.hours_title"]}</ColTitle>
+            <dl className="overflow-hidden rounded-2xl bg-white/70 ring-1 ring-[#2a211b]/[0.07]">
+              {hourRows.map((row) => (
+                <div
+                  key={row.label}
+                  className="flex items-center justify-between gap-4 border-b border-[#2a211b]/[0.07] px-5 py-3.5 last:border-b-0"
+                >
+                  <dt className={`text-[14px] ${INK}`}>{row.label}</dt>
+                  <dd
+                    className={
+                      row.closed
+                        ? "shrink-0 rounded-full bg-[#F5E7D5] px-3 py-0.5 text-[12px] font-medium text-[#7a6a5e]"
+                        : `shrink-0 text-[14px] font-semibold tabular-nums ${INK}`
+                    }
                   >
-                    <span className="text-zinc-600">{day}</span>
-                    <span
-                      className={
-                        closed
-                          ? "shrink-0 text-right text-[12px] text-zinc-500"
-                          : "shrink-0 text-right tabular-nums font-medium text-zinc-900"
-                      }
-                    >
-                      {time || "—"}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          </FooterSection>
+                    {row.time}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
 
-          <FooterSection title="Lokacija" className="min-w-0 sm:col-span-2 lg:col-span-1">
-            {address
-              ? contactRow(
-                  mapsIsUrl ? mapsHref : null,
-                  <MapPin size={15} strokeWidth={1.5} aria-hidden />,
-                  "Adresa",
-                  address,
-                  mapsIsUrl ? (
-                    <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-medium uppercase tracking-[0.14em] text-site-brand">
-                      Google Maps
-                      <span aria-hidden>→</span>
-                    </span>
-                  ) : null,
-                  true,
-                )
-              : null}
-          </FooterSection>
+          <section className="md:col-span-4">
+            <ColTitle>Lokacija</ColTitle>
+            {address ? (
+              <div className="rounded-2xl bg-white/70 p-5 ring-1 ring-[#2a211b]/[0.07]">
+                <div className="flex items-start gap-4">
+                  <IconBadge>
+                    <MapPin size={17} strokeWidth={1.75} aria-hidden />
+                  </IconBadge>
+                  <div className="min-w-0">
+                    <span className={`mb-1 block ${LABEL}`}>Adresa</span>
+                    <p className={`text-[15px] font-medium leading-snug ${INK}`}>{address}</p>
+                  </div>
+                </div>
+                {mapsIsUrl ? (
+                  <a
+                    href={mapsHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group mt-5 flex items-center justify-between rounded-xl border border-[#F36B21]/25 bg-[#F5E7D5]/50 px-4 py-3 text-[11px] font-bold uppercase tracking-[0.18em] text-[#F36B21] transition hover:border-[#F36B21]/60 hover:bg-[#F5E7D5]"
+                  >
+                    Google Maps
+                    <ArrowRight size={16} strokeWidth={2} aria-hidden className="transition-transform duration-200 group-hover:translate-x-1" />
+                  </a>
+                ) : null}
+              </div>
+            ) : null}
+          </section>
         </div>
 
-        {/* ── 3. Dno ────────────────────────────────────────────────── */}
-        <div className="flex flex-col items-center gap-5 py-7 text-center text-[12px] leading-relaxed text-zinc-600 lg:flex-row lg:justify-between lg:gap-8 lg:text-left">
-          <p className="lg:flex-1">
+        {/* ── 3. Pravno + potpis ───────────────────────────────────── */}
+        <div className="flex flex-col items-center gap-5 py-8 text-center lg:flex-row lg:justify-between lg:gap-8 lg:text-left">
+          <p className={`text-[13px] ${MUTED} lg:flex-1`}>
             © {new Date().getFullYear()} {s["footer.copyright"]}
           </p>
-          <div className="flex items-center gap-2.5">
-            <span className="text-[11px] tracking-wide text-zinc-500">{s["footer.crafted"]}</span>
-            <a
-              href={CRAFTED_BY_HREF}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center rounded-full border border-site-brand/25 bg-gradient-to-br from-white via-[#fffaf6] to-[#ffefe3] px-3.5 py-1 text-[9.5px] font-bold uppercase tracking-[0.2em] text-site-brand shadow-[0_2px_14px_-6px_rgba(243,112,33,0.45),inset_0_1px_0_rgba(255,255,255,0.95)] transition duration-200 hover:-translate-y-px hover:border-site-brand/45"
-            >
+          <a
+            href={CRAFTED_BY_HREF}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 ring-1 ring-[#2a211b]/10 transition hover:ring-[#F36B21]/40"
+          >
+            <span className={`text-[11px] ${MUTED}`}>{craftedIntro}</span>
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F36B21]">
               {s["footer.crafted_by"]}
-            </a>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 lg:flex-1 lg:justify-end">
+            </span>
+          </a>
+          <nav aria-label="Pravne informacije" className="flex items-center justify-center gap-6 lg:flex-1 lg:justify-end">
             <Link
               href={resolvePublicHref(locale, s["footer.privacy_href"])}
-              className="font-medium text-zinc-800 underline-offset-4 transition-colors hover:text-site-brand hover:underline"
+              className={`py-2 text-[13px] font-medium ${INK} underline-offset-4 transition-colors hover:text-[#F36B21] hover:underline`}
             >
               {s["footer.privacy"]}
             </Link>
-            <span aria-hidden className="h-3 w-px bg-site-line" />
+            <span aria-hidden className="h-3.5 w-px bg-[#2a211b]/20" />
             <Link
               href={resolvePublicHref(locale, s["footer.terms_href"])}
-              className="font-medium text-zinc-800 underline-offset-4 transition-colors hover:text-site-brand hover:underline"
+              className={`py-2 text-[13px] font-medium ${INK} underline-offset-4 transition-colors hover:text-[#F36B21] hover:underline`}
             >
               {s["footer.terms"]}
             </Link>
-          </div>
+          </nav>
         </div>
       </div>
     </footer>
