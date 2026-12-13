@@ -103,7 +103,7 @@ export function SiteFooter({ locale, s, footerContactHref, logoUrl }: Props) {
   const tagline = (s["footer.tagline"] ?? "").trim();
   const kontaktHref = footerContactHref ?? resolvePublicHref(locale, "/s/kontakt");
   const bookHref = resolvePublicHref(locale, s["header.cta_book_href"] || "#kontakt");
-  const craftedIntro = locale === "me" ? "Digitalno iskustvo:" : s["footer.crafted"];
+  const craftedIntro = "DigitaL eXperience"; // isto na svim jezicima
 
   const contactRow = (href: string, icon: ReactNode, label: string, value: ReactNode) => (
     <a
