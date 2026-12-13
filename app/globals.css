@@ -266,7 +266,7 @@ main {
     margin-bottom: 1.4em;
   }
   /* Uvodni pasus: veći, sa narandžastom linijom */
-  .wp-content--premium > p:first-of-type {
+  .wp-content--premium.has-lead > p:first-child {
     font-size: clamp(1.12rem, 1.6vw, 1.3rem);
     line-height: 1.75;
     color: #2a211b;

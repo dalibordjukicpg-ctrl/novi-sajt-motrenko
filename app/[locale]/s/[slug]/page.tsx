@@ -240,6 +240,10 @@ export default async function SitePage({ params }: Props) {
     );
   }
 
+  /* Uvodni stil samo kad je prvi pasus pravi, duži tekst (ne komad naslova). */
+  const firstPara = articleHtml?.trim().match(/^<p[^>]*>([\s\S]*?)<\/p>/i)?.[1] ?? "";
+  const premiumLead = firstPara.replace(/<[^>]+>/g, "").replace(/&[a-z#0-9]+;/gi, " ").trim().length >= 120;
+
   if (premium && articleHtml) {
     return (
       <main className="min-h-screen w-full min-w-0 overflow-x-hidden bg-transparent">
@@ -256,7 +260,7 @@ export default async function SitePage({ params }: Props) {
         <div className="mx-auto w-full max-w-7xl px-6 py-10 sm:py-14 lg:px-12">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
             <article
-              className="wp-content wp-content--article wp-content--premium min-w-0 lg:col-span-8"
+              className={`wp-content wp-content--article wp-content--premium min-w-0 lg:col-span-8 ${premiumLead ? "has-lead" : ""}`}
               // eslint-disable-next-line react/no-danger
               dangerouslySetInnerHTML={{ __html: articleHtml }}
             />
